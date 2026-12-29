@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 254" class="iso-art" aria-hidden="true" focusable="false">
+<defs><linearGradient id="snowgames-back" x2="1" y2="0.88"><stop offset="0" stop-color="#effdfc"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#effdfc"/></linearGradient><linearGradient id="snowgames-top" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-column" x2="1" y2="0"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.2" stop-color="#009d99"/><stop offset="0.4" stop-color="#036367"/><stop offset="0.6" stop-color="#36c3b5"/><stop offset="0.8" stop-color="#70e3dd"/><stop offset="1" stop-color="#009d99"/></linearGradient><linearGradient id="snowgames-side" x2="1" y2="0.8"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.5" stop-color="#36c3b5"/><stop offset="1" stop-color="#009d99"/></linearGradient><linearGradient id="snowgames-right" x2="1" y2="0.75"><stop offset="0" stop-color="#009d99"/><stop offset="1" stop-color="#036367"/></linearGradient><linearGradient id="snowgames-bright" x2="1" y2="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-base" x2="1" y2="0"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.25" stop-color="#009d99"/><stop offset="0.5" stop-color="#036367"/><stop offset="0.75" stop-color="#36c3b5"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-glass" x2="1" y2="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#70e3dd"/></linearGradient><linearGradient id="snowgames-cap" x2="1" y2="0.4"><stop offset="0" stop-color="#77e1d5"/><stop offset="1" stop-color="#36c3b5"/></linearGradient><filter id="snowgames-blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter><pattern id="snowgames-grid" width="76" height="38" patternUnits="userSpaceOnUse"><path fill="none" d="M0 0L76 38M0 38L76 0" stroke="#36c3b5" stroke-opacity=".18" stroke-width=".8"/><circle cx="38" cy="19" r="1.65" fill="#36c3b5" opacity=".3"/></pattern></defs>
+<rect x="0" y="0" width="480" height="254" fill="url(#snowgames-back)" rx="0"/>
+<rect x="0" y="0" width="480" height="254" fill="url(#snowgames-grid)" rx="0"/>
+<g class="iso-link" style="--iso-delay:0.72s">
+<path d="M-14 154L79 107L193 164" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-14 154L79 107L193 164" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path class="iso-packet" d="M-14 154L79 107L193 164" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
+<ellipse cx="79" cy="107" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
+<ellipse cx="79" cy="107" rx="8" ry="5.04" fill="white" />
+<ellipse cx="79" cy="107" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
+</g>
+<g class="iso-link" style="--iso-delay:2.05s">
+<path d="M79 246L166 202L219 229L305 186" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M79 246L166 202L219 229L305 186" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path class="iso-packet" d="M79 246L166 202L219 229L305 186" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
+<ellipse cx="166" cy="202" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
+<ellipse cx="166" cy="202" rx="8" ry="5.04" fill="white" />
+<ellipse cx="166" cy="202" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
+</g>
+<g class="iso-link" style="--iso-delay:1.53s">
+<path d="M297 123L418 62L495 101" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M297 123L418 62L495 101" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path class="iso-packet" d="M297 123L418 62L495 101" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
+<ellipse cx="418" cy="62" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
+<ellipse cx="418" cy="62" rx="8" ry="5.04" fill="white" />
+<ellipse cx="418" cy="62" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
+</g>
+<g class="iso-link" style="--iso-delay:2.85s">
+<path d="M284 179L344 209L396 183L490 230" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M284 179L344 209L396 183L490 230" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path class="iso-packet" d="M284 179L344 209L396 183L490 230" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
+<ellipse cx="396" cy="183" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
+<ellipse cx="396" cy="183" rx="8" ry="5.04" fill="white" />
+<ellipse cx="396" cy="183" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
+</g>
+<ellipse cx="242" cy="193" rx="114" ry="29" fill="#036367" opacity=".26" filter="url(#snowgames-blur)"/>
+<g class="iso-box" style="--iso-delay:100ms;--iso-x:0px;--iso-y:-3px">
+<g class="iso-assembly">
+<path d="M239 112l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
+<path d="M239 112l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
+<path d="M239 112l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M239 112v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M185 86l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 73.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195 121v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M199 123v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M203 125v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="iso-box" style="--iso-delay:205ms;--iso-x:-17px;--iso-y:1px">
+<g class="iso-assembly">
+<path d="M181 141l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
+<path d="M181 141l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
+<path d="M181 141l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M181 141v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M127 115l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M150 102.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M137 150v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M141 152v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M145 154v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="iso-box" style="--iso-delay:310ms;--iso-x:17px;--iso-y:1px">
+<g class="iso-assembly">
+<path d="M297 141l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
+<path d="M297 141l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
+<path d="M297 141l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M297 141v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M243 115l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M266 102.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M253 150v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M257 152v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M261 154v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="iso-box" style="--iso-delay:415ms;--iso-x:0px;--iso-y:12px">
+<g class="iso-assembly">
+<path d="M239 170l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
+<path d="M239 170l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
+<path d="M239 170l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M239 170v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M185 144l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 131.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195 179v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M199 181v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M203 183v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="iso-box" style="--iso-delay:520ms;--iso-x:0px;--iso-y:-13px">
+<g class="iso-assembly">
+<path d="M239 80l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
+<path d="M239 80l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
+<path d="M239 80l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M239 80v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M185 54l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M208 41.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M195 89v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M199 91v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M203 93v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<g class="iso-satellite" style="--iso-delay:-1.23s">
+<path d="M374 109l-17 -8.5v15l17 8.5z" fill="url(#snowgames-side)" />
+<path d="M374 109l17 -8.5v15l-17 8.5z" fill="url(#snowgames-right)" />
+<path d="M374 109l-17 -8.5 17 -8.5 17 8.5z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M374 109v15" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g class="iso-satellite" style="--iso-delay:-2.33s">
+<path d="M107 167l-12 -6v12l12 6z" fill="url(#snowgames-side)" />
+<path d="M107 167l12 -6v12l-12 6z" fill="url(#snowgames-right)" />
+<path d="M107 167l-12 -6 12 -6 12 6z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
+<path d="M107 167v12" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path class="iso-star" d="M125 64h10M130 59v10" fill="none" stroke="#36c3b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<path class="iso-star" d="M318 46h14M325 39v14" fill="none" stroke="#36c3b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

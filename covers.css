@@ -1,0 +1,132 @@
+/* The illustrations remain complete and still if animation is disabled. */
+.cover > .iso-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 480 / 254;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .project.in-view .cover .iso-art {
+    --iso-ease: cubic-bezier(.17,.64,.26,1);
+  }
+
+  /* The path length of every circuit has been normalised to 100 units. */
+  html:not([data-motion="off"]) .project.in-view .cover .iso-packet {
+    stroke-dasharray: 8 102;
+    animation: iso-flow 3.35s linear var(--iso-delay) infinite;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-satellite {
+    animation: iso-bob 3.75s ease-in-out var(--iso-delay) infinite;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-star {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: iso-shine 5.4s ease-in-out 1s infinite;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-star:last-child {
+    animation-delay: 2.35s;
+  }
+
+  /* Build the cylinder and the parcels, layer by layer. */
+  html:not([data-motion="off"]) .project.in-view .cover .iso-assembly {
+    animation: iso-stack .71s var(--iso-ease) var(--iso-delay) backwards;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-lamp {
+    animation: iso-blink 3.35s linear var(--iso-delay) infinite;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-signal {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: iso-echo 3.35s var(--iso-ease) .82s infinite;
+  }
+
+  /* Flatten each side along its own isometric baseline, without squeezing the lid. */
+  html:not([data-motion="off"]) .project.in-view .cover .iso-bar > path {
+    transform-origin: var(--iso-axis);
+    animation: iso-rise .84s var(--iso-ease) var(--iso-delay) backwards;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-bar .iso-left {
+    --iso-skew: 26.565deg;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-bar .iso-right {
+    --iso-skew: -26.565deg;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-bar .iso-cap {
+    animation-name: iso-lift;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-plot {
+    stroke-dasharray: 100 105;
+    animation: iso-draw .82s linear .33s backwards;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-sample {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: iso-measure .4s ease-out var(--iso-delay) backwards;
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-scan {
+    stroke-dasharray: 10 100;
+    animation: iso-flow 3.8s linear 1.35s infinite;
+  }
+
+  /* Lift an assembly apart along the axes of its grid when inspecting the card. */
+  html:not([data-motion="off"]) .project.in-view .cover :is(.iso-tier,.iso-box) {
+    transition: transform .56s cubic-bezier(.21,.78,.32,1.19);
+  }
+  html:not([data-motion="off"]) .project.in-view .cover .iso-sample > ellipse:last-child {
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: transform .33s ease var(--iso-mark), fill .3s ease var(--iso-mark);
+  }
+  html:not([data-motion="off"]) .project.in-view:is(:hover,:focus-within) .cover :is(.iso-tier,.iso-box) {
+    transform: translate(var(--iso-x,0px),var(--iso-y));
+  }
+  html:not([data-motion="off"]) .project.in-view:is(:hover,:focus-within) .cover .iso-sample > ellipse:last-child {
+    transform: scale(1.35);
+    fill: #481aaf;
+  }
+}
+
+@keyframes iso-flow {
+  0% { stroke-dashoffset: 9; opacity: 0 }
+  4% { opacity: 1 }
+  33% { opacity: 1 }
+  37%,100% { stroke-dashoffset: -101; opacity: 0 }
+}
+@keyframes iso-bob {
+  0%,100% { transform: translateY(2px) }
+  50% { transform: translateY(-6px) }
+}
+@keyframes iso-shine {
+  0%,65% { transform: rotate(0) scale(1) }
+  82% { transform: rotate(45deg) scale(.58) }
+  100% { transform: rotate(90deg) scale(1) }
+}
+@keyframes iso-stack {
+  0% { transform: translateY(-58px); opacity: 0 }
+  35% { opacity: 1 }
+  62% { transform: translateY(2.6px) }
+  83% { transform: translateY(-.9px) }
+  100% { transform: translateY(0) }
+}
+@keyframes iso-blink {
+  0%,18%,31%,100% { opacity: 1 }
+  22%,28% { opacity: .23 }
+}
+@keyframes iso-echo {
+  0% { opacity: .95; transform: scale(.92) }
+  35%,100% { opacity: 0; transform: scale(3.23) }
+}
+@keyframes iso-rise {
+  from { transform: skewY(var(--iso-skew,0deg)) scaleY(0) skewY(calc(-1 * var(--iso-skew,0deg))) }
+  to { transform: skewY(var(--iso-skew,0deg)) scaleY(1) skewY(calc(-1 * var(--iso-skew,0deg))) }
+}
+@keyframes iso-lift { from { transform: translateY(var(--iso-height)) } to { transform: translateY(0) } }
+@keyframes iso-draw { from { stroke-dashoffset: 102 } to { stroke-dashoffset: 0 } }
+@keyframes iso-measure {
+  0% { transform: scale(0) }
+  48% { transform: scale(1.5) }
+  100% { transform: scale(1) }
+}

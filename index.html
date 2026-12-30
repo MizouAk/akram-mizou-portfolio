@@ -1,492 +1,253 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex,nofollow,noimageindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akram Mizou | Data Engineering &amp; Analyse de données</title>
-  <meta name="description" content="Portfolio d’Akram Mizou, étudiant à l’EST d’Agadir. Découvrez mes projets de data engineering, d’analyse statistique sous R et de développement full-stack.">
-  <meta name="theme-color" content="#f7faff">
+  <title>Akram Mizou | Data Engineering &amp; Data Analytics</title>
+  <meta name="description" content="Data engineering and analytics portfolio of Akram Mizou, an EST Agadir student seeking an April–June 2027 internship. Explore my Snowflake pipeline, NHANES study and SnowGames dashboard.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Akram Mizou">
+  <link rel="canonical" href="https://mizouak.github.io/akram-mizou-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mizouak.github.io/akram-mizou-portfolio/">
+  <meta property="og:title" content="Akram Mizou | Data Engineering &amp; Data Analytics">
+  <meta property="og:description" content="Explore my ETL pipeline, statistical analysis in R and full-stack e-commerce project. Available for an internship from April to June 2027.">
+  <meta property="og:image" content="https://mizouak.github.io/akram-mizou-portfolio/assets/akram-mizou.webp">
+  <meta property="og:image:alt" content="Akram Mizou">
   <link rel="icon" type="image/svg+xml" href="assets/am.svg">
-  <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="responsive.css">
-  <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="covers.css">
+  <link rel="stylesheet" href="details.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="responsive.css">
   <script src="app.js" defer></script>
   <script src="details.js" defer></script>
   <script src="motion.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main" data-fr="Aller au contenu">Skip to content</a>
 <header class="top">
- <div class="wrap bar">
-  <a class="brand" href="#accueil" aria-label="Akram Mizou, accueil"><img src="assets/am.svg" width="39" height="34" alt="">Akram Mizou</a>
-  <nav aria-label="Navigation principale" id="navigation">
-    <a href="#accueil" aria-current="location">Accueil</a>
-    <a href="#projets">Projets</a>
-    <a href="#competences">Compétences</a>
-    <a href="#parcours">Parcours</a>
-    <a href="#certifications">Certifications</a>
-  </nav>
-  <div class="head-actions"><button class="motion-switch" aria-label="Suspendre les animations" title="Suspendre les animations" hidden><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button><a class="reach" href="#contact"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg> Me contacter</a>
-   <button class="toggle" aria-label="Ouvrir le menu" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <div class="wrap bar">
+    <a class="brand" href="#accueil" aria-label="Akram Mizou, home" data-fr-label="Akram Mizou, accueil"><img src="assets/am.svg" width="58" height="38" alt="Akram Mizou"></a>
+    <nav id="navigation" aria-label="Main navigation" data-fr-label="Navigation principale">
+      <a href="#accueil"><span data-fr="Accueil">Home</span></a>
+      <a href="#projets"><span data-fr="Projets">Projects</span></a>
+      <a href="#competences"><span data-fr="Compétences">Skills</span></a>
+      <a href="#parcours"><span data-fr="Parcours">Experience</span></a>
+      <a href="#certifications"><span data-fr="Certifications">Certifications</span></a>
+      <a href="#contact"><span data-fr="Contact">Contact</span></a>
+      <i class="indicator" aria-hidden="true"></i>
+    </nav>
+    <div class="head-actions">
+      <div class="lang" role="group" aria-label="Language" data-fr-label="Langue" hidden><button data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span>/</span><button data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button></div>
+      <a class="contact-link" href="#contact">Contact <svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" hidden><svg class="ico i-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ico i-x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
   </div>
- </div>
- <div class="reading" aria-hidden="true"></div>
 </header>
 <main id="main">
  <section id="accueil" class="hero" aria-labelledby="name">
-  <canvas class="ribbon" aria-hidden="true"></canvas>
   <div class="wrap intro">
-    <div class="intro-text">
-      <p class="availability"><span></span>Disponible pour un stage <b>·</b> Avril – Juin 2027</p>
-      <h1 id="name" aria-label="Akram Mizou"><strong>Akram</strong> <strong>Mizou</strong><span>.</span></h1>
-      <p class="role">Data Engineering <span>&amp;</span> Analyse de données</p>
-      <p class="summary">J’étudie l’ingénierie des données et l’IA à l’EST d’Agadir. Avec Python, SQL et R, je transforme des données brutes en analyses et en tableaux de bord Power BI.</p>
-      <div class="actions">
-       <a class="button primary" href="#projets"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>Voir mes projets</a>
-       <a class="button" href="assets/Akram_Mizou_CV_Stage_Data.pdf" download aria-label="Télécharger mon CV en PDF"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span class="cv-text">Télécharger mon CV</span><span class="cv-short">Mon CV</span></a>
-      </div>
-      <div class="socials">
-       <a href="https://github.com/MizouAk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
-       <a href="https://www.linkedin.com/in/akram-mizou-07a396373/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21 1H3a2 2 0 0 0-2 2v18c0 1.1.9 2 2 2h18a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2ZM7.7 19.5H4.4V9.2h3.3zM6 7.8a1.92 1.92 0 1 1 .01-3.84A1.92 1.92 0 0 1 6 7.8zm13.6 11.7h-3.2v-5c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.1H9.4V9.2h3.1v1.4c.4-.8 1.5-1.7 3.1-1.7 3.4 0 4 2.1 4 4.9z"/></svg> LinkedIn</a>
-       <span class="place"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Agadir, Maroc</span>
-      </div>
+   <div class="intro-text">
+    <p class="availability"><i></i><span data-fr="Disponible pour un stage">Available for internship</span><b></b><span data-fr="Avr. – Juin 2027">Apr – Jun 2027</span></p>
+    <h1 id="name">Akram Mizou<span class="period" aria-hidden="true">.</span></h1>
+    <p class="role" data-fr="Data Engineering &amp; Analyse de données">Data Engineering &amp; Data Analytics</p>
+    <p class="summary" data-fr="J’étudie l’ingénierie des données et l’IA à l’EST d’Agadir. Avec Python, SQL et Power BI, je transforme des données brutes en analyses et en tableaux de bord.">I study data engineering and AI at EST Agadir. I build Python pipelines and use SQL and Power BI to turn raw data into clear insights.</p>
+    <div class="actions">
+      <a class="button primary" href="#projets"><span data-fr="Voir mes projets">Explore My Projects</span><svg class="ico i-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <a class="button" href="assets/Akram_Mizou_CV_Stage_Data.pdf" download><svg class="ico i-download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span data-fr="Télécharger mon CV">Download My CV</span></a>
     </div>
-    <div class="hero-art">
-      <div class="mesh" aria-hidden="true"></div>
-      <div class="stage">
-        <div class="orbit" aria-hidden="true"><i></i><i></i></div>
-        <div class="backdrop" aria-hidden="true"></div>
-        <svg class="axis" viewBox="0 0 580 445" aria-hidden="true">
-          <defs>
-            <linearGradient id="arc-lit"><stop stop-color="#70dfff"/><stop offset=".49" stop-color="#2158ed"/><stop offset="1" stop-color="#6d76ff"/></linearGradient>
-            <linearGradient id="arc-tail" x2="0" y2="1"><stop stop-color="#1746fb"/><stop offset="1" stop-color="#3defff" stop-opacity="0"/></linearGradient>
-          </defs>
-          <g class="ring">
-           <circle cx="290" cy="236" r="227" stroke="url(#arc-lit)" fill="none" stroke-width="1.5" stroke-dasharray="112 1315" stroke-linecap="round"/>
-           <circle cx="517" cy="236" r="11" fill="#2460fd" opacity=".13"/>
-           <circle cx="517" cy="236" r="5" stroke="white" stroke-width="2" fill="#265bff"/>
-          </g>
-          <g class="ring minor">
-           <circle cx="290" cy="236" r="242" stroke="url(#arc-lit)" stroke-dasharray="3 8" fill="none" opacity=".38"/>
-           <path d="M532 236 A242 242 0 0 1 515.4 324" stroke="url(#arc-tail)" stroke-width="2.2" fill="none"/>
-           <circle cx="532" cy="236" r="5" stroke="white" stroke-width="2" fill="#3162fe"/>
-          </g>
-        </svg>
-        <div class="portrait"><img fetchpriority="high" src="assets/akram-mizou.webp" width="1254" height="1254" alt="Portrait d’Akram Mizou"></div>
-        <button class="tech-trigger trigger-python" aria-haspopup="dialog" type="button" data-pipeline-step="1" aria-label="Explorer l’extraction avec Python"><span aria-hidden="true" class="tile python"><svg viewBox="0 0 24 24"><path fill="#3575a7" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095z"/><path transform="rotate(180 12 12)" fill="#ffce39" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095z"/></svg><span>Python</span></span></button>
-        <button class="tech-trigger trigger-snowflake" aria-haspopup="dialog" type="button" data-pipeline-step="3" aria-label="Explorer le stockage dans Snowflake"><span aria-hidden="true" class="tile snowflake"><svg viewBox="0 0 24 24" fill="#21ade4"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></svg><span>Snowflake</span></span></button>
-        <button class="tech-trigger trigger-power" aria-haspopup="dialog" type="button" data-pipeline-step="4" aria-label="Explorer la visualisation avec Power BI"><span aria-hidden="true" class="tile power"><svg viewBox="0 0 42 43" fill="none"><rect x="21" y="1" width="16" height="41" rx="3" fill="#edac02"/><rect x="12" y="10" width="16" height="32" rx="3" fill="#ffc515"/><rect x="3" y="19" width="16" height="23" rx="3" fill="#ffdd4d"/></svg><span>Power BI</span></span></button>
-      </div>
+    <div class="socials">
+      <a href="https://github.com/MizouAk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/akram-mizou-07a396373/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21 1H3a2 2 0 0 0-2 2v18c0 1.1.9 2 2 2h18a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2ZM7.7 19.5H4.4V9.2h3.3zM6 7.8a1.92 1.92 0 1 1 .01-3.84A1.92 1.92 0 0 1 6 7.8zm13.6 11.7h-3.2v-5c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.1H9.4V9.2h3.1v1.4c.4-.8 1.5-1.7 3.1-1.7 3.4 0 4 2.1 4 4.9z"/></svg>LinkedIn</a>
+      <span class="place"><svg class="ico i-pin" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-7.1 11.8-8 12-.9-.2-8-7-8-12a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-fr="Agadir, Maroc">Agadir, Morocco</span></span>
     </div>
+   </div>
+   <div class="stage">
+    <div class="aura" aria-hidden="true"></div>
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="portrait"><img fetchpriority="high" src="assets/akram-mizou.webp" width="1254" height="1254" alt="Akram Mizou"></div>
+    <canvas class="stream" aria-hidden="true"></canvas>
+    <button type="button" class="tech-trigger python" data-pipeline-step="1" aria-haspopup="dialog" aria-label="Explore extraction in Python" data-fr-label="Explorer l’extraction en Python"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#428bca" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095z"/><path transform="rotate(180 12 12)" fill="#ffce39" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095z"/></svg></span><span class="hint" aria-hidden="true">Python<svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+    <button type="button" class="tech-trigger snowflake" data-pipeline-step="3" aria-haspopup="dialog" aria-label="Explore SQL in Snowflake" data-fr-label="Explorer les requêtes SQL dans Snowflake"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#40c7ff"><path d="M24 3.459c0 .646-.418 1.18-1.141 1.18-.723 0-1.142-.534-1.142-1.18 0-.647.419-1.18 1.142-1.18.723 0 1.141.533 1.141 1.18zm-.228 0c0-.533-.38-.951-.913-.951s-.913.38-.913.95c0 .533.38.952.913.952.57 0 .913-.419.913-.951zm-1.37-.533h.495c.266 0 .456.152.456.38 0 .153-.076.229-.19.305l.19.266v.038h-.266l-.19-.266h-.229v.266h-.266zm.495.228h-.229v.267h.229c.114 0 .152-.038.152-.114.038-.077-.038-.153-.152-.153zM7.602 12.4c.038-.151.076-.304.076-.456 0-.114-.038-.228-.038-.342-.114-.343-.304-.647-.646-.838l-4.87-2.777c-.685-.38-1.56-.152-1.94.533-.381.685-.153 1.56.532 1.94l2.701 1.56-2.701 1.56c-.685.38-.913 1.256-.533 1.94.38.685 1.256.914 1.94.533l4.832-2.777c.343-.267.571-.533.647-.876zm1.332 2.626c-.266-.038-.57.038-.837.19l-4.832 2.777c-.685.38-.913 1.256-.532 1.94.38.686 1.255.914 1.94.533l2.701-1.56v3.12c0 .8.647 1.408 1.446 1.408.799 0 1.407-.647 1.407-1.408v-5.592c0-.761-.57-1.37-1.293-1.408zm4.946-6.088c.266.038.57-.038.837-.19l4.832-2.777c.685-.38.913-1.256.532-1.94-.38-.686-1.255-.914-1.94-.533l-2.701 1.56V1.975c0-.799-.647-1.408-1.446-1.408-.799 0-1.446.609-1.446 1.408V7.53c0 .76.609 1.37 1.332 1.407zM3.265 5.97l4.832 2.777c.266.152.533.19.837.19.723-.038 1.331-.684 1.331-1.407V1.975c0-.799-.646-1.408-1.407-1.408-.799 0-1.446.647-1.446 1.408v3.12l-2.701-1.56c-.685-.38-1.56-.152-1.94.533-.419.646-.19 1.521.494 1.902zm9.093 6.011a.412.412 0 00-.114-.266l-.57-.571a.346.346 0 00-.267-.114.412.412 0 00-.266.114l-.571.57a.411.411 0 00-.114.267c0 .076.038.19.114.267l.57.57a.345.345 0 00.267.114c.076 0 .19-.038.266-.114l.571-.57a.412.412 0 00.114-.267zm1.598.533L11.94 14.53c-.039.038-.153.114-.229.114h-.608a.411.411 0 01-.267-.114L8.82 12.514a.408.408 0 01-.076-.229v-.608c0-.076.038-.19.114-.267l2.016-2.016a.41.41 0 01.267-.114h.608a.41.41 0 01.267.114l2.016 2.016a.347.347 0 01.114.267v.608c-.076.077-.114.19-.19.229zm5.593 5.44l-4.832-2.777c-.266-.152-.57-.19-.837-.152-.723.038-1.332.684-1.332 1.408v5.554c0 .8.647 1.408 1.408 1.408.799 0 1.446-.647 1.446-1.408v-3.12l2.7 1.56c.686.38 1.561.152 1.941-.533.419-.646.19-1.521-.494-1.94zm2.549-7.533l-2.701 1.56 2.7 1.56c.686.38.914 1.256.533 1.94-.38.685-1.255.913-1.94.533l-4.832-2.778a1.644 1.644 0 01-.647-.798c-.037-.153-.076-.305-.076-.457 0-.114.039-.228.039-.342.114-.343.342-.647.646-.837l4.832-2.778c.685-.38 1.56-.152 1.94.533.457.609.19 1.484-.494 1.864"/></svg></span><span class="hint" aria-hidden="true">Snowflake<svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+    <button type="button" class="tech-trigger power" data-pipeline-step="4" aria-haspopup="dialog" aria-label="Explore visualization in Power BI" data-fr-label="Explorer la visualisation dans Power BI"><span class="tile" aria-hidden="true"><svg viewBox="0 0 42 43" fill="none"><rect x="21" y="1" width="16" height="41" rx="3" fill="#edac02"/><rect x="12" y="10" width="16" height="32" rx="3" fill="#ffc515"/><rect x="3" y="19" width="16" height="23" rx="3" fill="#ffdd4d"/></svg></span><span class="hint" aria-hidden="true">Power BI<svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></button>
+
+    <button class="motion-switch" type="button" aria-label="Pause motion" hidden><svg class="ico i-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6v12M15.5 6v12"/></svg><svg class="ico i-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7Z"/></svg></button>
+   </div>
   </div>
  </section>
 
  <section class="wrap section projects" id="projets" aria-labelledby="projects-title">
-   <div class="section-head">
-    <h2 id="projects-title">Mes projets<span>.</span></h2>
-    <div class="filters" role="group" aria-label="Filtrer les projets">
-     <button data-filter="all" aria-pressed="true">Tous</button>
-     <button data-filter="etl" aria-pressed="false">Data Engineering</button>
-     <button data-filter="nhanes" aria-pressed="false">Analyse</button>
-     <button data-filter="snow" aria-pressed="false">Full-stack</button>
+  <div class="section-head">
+    <h2 id="projects-title"><span data-fr="Projets à la une">Featured projects</span><span class="period" aria-hidden="true">.</span></h2>
+    <div class="filters" role="group" aria-label="Filter projects" data-fr-label="Filtrer les projets" hidden>
+      <button data-filter="all" aria-pressed="true"><span data-fr="Tous">All</span></button>
+      <button data-filter="etl" aria-pressed="false"><span data-fr="Data Engineering">Data Engineering</span></button>
+      <button data-filter="nhanes" aria-pressed="false"><span data-fr="Analyse">Analytics</span></button>
+      <button data-filter="snow" aria-pressed="false"><span data-fr="Full-stack">Full-Stack</span></button>
     </div>
-   </div>
-   <p class="sr-only" id="results" aria-live="polite"></p>
-   <div class="cards">
-    <article class="project" data-category="etl">
-      <div class="cover cobalt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 254" class="iso-art" aria-hidden="true" focusable="false">
-<defs><linearGradient id="pipeline-back" x2="1" y2="0.88"><stop offset="0" stop-color="#f0f7ff"/><stop offset="0.5" stop-color="#dbeaff"/><stop offset="1" stop-color="#f0f7ff"/></linearGradient><linearGradient id="pipeline-top" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dbeaff"/><stop offset="1" stop-color="#90cfff"/></linearGradient><linearGradient id="pipeline-column" x2="1" y2="0"><stop offset="0" stop-color="#90cfff"/><stop offset="0.2" stop-color="#2458ee"/><stop offset="0.4" stop-color="#0b2fba"/><stop offset="0.6" stop-color="#5a96ff"/><stop offset="0.8" stop-color="#498afa"/><stop offset="1" stop-color="#2458ee"/></linearGradient><linearGradient id="pipeline-side" x2="1" y2="0.8"><stop offset="0" stop-color="#90cfff"/><stop offset="0.5" stop-color="#5a96ff"/><stop offset="1" stop-color="#2458ee"/></linearGradient><linearGradient id="pipeline-right" x2="1" y2="0.75"><stop offset="0" stop-color="#2458ee"/><stop offset="1" stop-color="#0b2fba"/></linearGradient><linearGradient id="pipeline-bright" x2="1" y2="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dbeaff"/><stop offset="1" stop-color="#90cfff"/></linearGradient><linearGradient id="pipeline-base" x2="1" y2="0"><stop offset="0" stop-color="#90cfff"/><stop offset="0.25" stop-color="#2458ee"/><stop offset="0.5" stop-color="#0b2fba"/><stop offset="0.75" stop-color="#5a96ff"/><stop offset="1" stop-color="#90cfff"/></linearGradient><linearGradient id="pipeline-glass" x2="1" y2="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dbeaff"/><stop offset="1" stop-color="#498afa"/></linearGradient><linearGradient id="pipeline-cap" x2="1" y2="0.4"><stop offset="0" stop-color="#90cfff"/><stop offset="1" stop-color="#5a96ff"/></linearGradient><filter id="pipeline-blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter><pattern id="pipeline-grid" width="76" height="38" patternUnits="userSpaceOnUse"><path fill="none" d="M0 0L76 38M0 38L76 0" stroke="#5a96ff" stroke-opacity=".18" stroke-width=".8"/><circle cx="38" cy="19" r="1.65" fill="#5a96ff" opacity=".3"/></pattern></defs>
-<rect x="0" y="0" width="480" height="254" fill="url(#pipeline-back)" rx="0"/>
-<rect x="0" y="0" width="480" height="254" fill="url(#pipeline-grid)" rx="0"/>
-<g class="iso-link" style="--iso-delay:0.04s">
-<path d="M-22 61L67 105L112 82L193 123" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-22 61L67 105L112 82L193 123" fill="none" stroke="#5a96ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M-22 61L67 105L112 82L193 123" fill="none" stroke="#1545df" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="112" cy="82" rx="12" ry="6.959999999999999" fill="#5a96ff" opacity=".18"/>
-<ellipse cx="112" cy="82" rx="8" ry="5.04" fill="white" />
-<ellipse cx="112" cy="82" rx="6" ry="3.5999999999999996" fill="#5a96ff" />
-</g>
-<g class="iso-link" style="--iso-delay:1.41s">
-<path d="M-10 235L84 188L123 207L215 161" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-10 235L84 188L123 207L215 161" fill="none" stroke="#5a96ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M-10 235L84 188L123 207L215 161" fill="none" stroke="#1545df" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="84" cy="188" rx="12" ry="6.959999999999999" fill="#5a96ff" opacity=".18"/>
-<ellipse cx="84" cy="188" rx="8" ry="5.04" fill="white" />
-<ellipse cx="84" cy="188" rx="6" ry="3.5999999999999996" fill="#5a96ff" />
-</g>
-<g class="iso-link" style="--iso-delay:0.87s">
-<path d="M283 106L368 64L400 80L500 30" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M283 106L368 64L400 80L500 30" fill="none" stroke="#5a96ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M283 106L368 64L400 80L500 30" fill="none" stroke="#1545df" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="368" cy="64" rx="12" ry="6.959999999999999" fill="#5a96ff" opacity=".18"/>
-<ellipse cx="368" cy="64" rx="8" ry="5.04" fill="white" />
-<ellipse cx="368" cy="64" rx="6" ry="3.5999999999999996" fill="#5a96ff" />
-</g>
-<g class="iso-link" style="--iso-delay:2.18s">
-<path d="M255 161L364 216L414 191L491 230" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M255 161L364 216L414 191L491 230" fill="none" stroke="#5a96ff" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M255 161L364 216L414 191L491 230" fill="none" stroke="#1545df" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="414" cy="191" rx="12" ry="6.959999999999999" fill="#5a96ff" opacity=".18"/>
-<ellipse cx="414" cy="191" rx="8" ry="5.04" fill="white" />
-<ellipse cx="414" cy="191" rx="6" ry="3.5999999999999996" fill="#5a96ff" />
-</g>
-<ellipse cx="240" cy="194" rx="100" ry="24" fill="#0b2fba" opacity=".26" filter="url(#pipeline-blur)"/>
-<g class="iso-tier" style="--iso-delay:0s;--iso-y:6px">
-<g class="iso-assembly">
-<path d="M162 152a78 31 0 0 0 156 0v32a78 31 0 0 1 -156 0z" fill="url(#pipeline-column)" />
-<ellipse cx="240" cy="153" rx="78" ry="31" fill="url(#pipeline-base)" stroke="white" stroke-width="1.6"/>
-<path d="M162 183a78 31 0 0 0 156 0" fill="none" stroke="#90cfff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-<ellipse class="iso-lamp" cx="183" cy="188" rx="3.5" ry="4.2" fill="#e3ffff" />
-<ellipse cx="194" cy="191.8" rx="2.7" ry="3.3" fill="#bbecff" />
-</g>
-</g>
-<g class="iso-tier" style="--iso-delay:0.14s;--iso-y:-3px">
-<g class="iso-assembly">
-<path d="M162 109a78 31 0 0 0 156 0v32a78 31 0 0 1 -156 0z" fill="url(#pipeline-column)" />
-<ellipse cx="240" cy="110" rx="78" ry="31" fill="url(#pipeline-base)" stroke="white" stroke-width="1.6"/>
-<path d="M162 140a78 31 0 0 0 156 0" fill="none" stroke="#90cfff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-<ellipse class="iso-lamp" cx="183" cy="145" rx="3.5" ry="4.2" fill="#e3ffff" />
-<ellipse cx="194" cy="148.8" rx="2.7" ry="3.3" fill="#bbecff" />
-</g>
-</g>
-<g class="iso-tier" style="--iso-delay:0.28s;--iso-y:-15px">
-<g class="iso-assembly">
-<path d="M162 66a78 31 0 0 0 156 0v32a78 31 0 0 1 -156 0z" fill="url(#pipeline-column)" />
-<ellipse cx="240" cy="67" rx="78" ry="31" fill="url(#pipeline-top)" stroke="white" stroke-width="1.6"/>
-<path d="M162 97a78 31 0 0 0 156 0" fill="none" stroke="#90cfff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-<ellipse class="iso-lamp" cx="183" cy="102" rx="3.5" ry="4.2" fill="#e3ffff" />
-<ellipse cx="194" cy="105.8" rx="2.7" ry="3.3" fill="#bbecff" />
-<ellipse cx="240" cy="66" rx="65" ry="23" fill="url(#pipeline-bright)" stroke="white" stroke-width="1"/>
-<ellipse cx="240" cy="66" rx="33" ry="12" fill="#fff" opacity=".75"/>
-<ellipse cx="240" cy="66" rx="18" ry="6.4" fill="#2458ee" />
-<ellipse class="iso-signal" cx="240" cy="66" rx="19" ry="6.6" fill="none" stroke="#0654eb" stroke-width="2.6" opacity="0"/>
-</g>
-</g>
-<g class="iso-satellite" style="--iso-delay:-0.52s">
-<path d="M104 147l-19 -9.5v16l19 9.5z" fill="url(#pipeline-side)" />
-<path d="M104 147l19 -9.5v16l-19 9.5z" fill="url(#pipeline-right)" />
-<path d="M104 147l-19 -9.5 19 -9.5 19 9.5z" fill="url(#pipeline-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M104 147v16" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-satellite" style="--iso-delay:-1.23s">
-<path d="M374 129l-17 -8.5v14l17 8.5z" fill="url(#pipeline-side)" />
-<path d="M374 129l17 -8.5v14l-17 8.5z" fill="url(#pipeline-right)" />
-<path d="M374 129l-17 -8.5 17 -8.5 17 8.5z" fill="url(#pipeline-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M374 129v14" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-satellite" style="--iso-delay:-2.33s">
-<path d="M391 107l-10 -5v9l10 5z" fill="url(#pipeline-side)" />
-<path d="M391 107l10 -5v9l-10 5z" fill="url(#pipeline-right)" />
-<path d="M391 107l-10 -5 10 -5 10 5z" fill="url(#pipeline-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M391 107v9" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<path class="iso-star" d="M321 35h12M327 29v12" fill="none" stroke="#5a96ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-star" d="M142 48h8M146 44v8" fill="none" stroke="#5a96ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
-</div>
-      <div class="card-body">
-       <p class="kind">Data Engineering</p>
-       <h3>De Wikipédia à Power BI</h3>
-       <p>J’ai automatisé l’extraction de tableaux Wikipédia puis transformé les données pour les visualiser dans Power BI.</p>
-       <ul class="tags"><li>Python</li><li>Snowflake</li><li>SQL</li><li>Power BI</li></ul>
-       <button class="open" data-project="etl" aria-haspopup="dialog">Explorer le pipeline <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
-      </div>
-    </article>
-    <article class="project" data-category="nhanes">
-      <div class="cover iris"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 254" class="iso-art" aria-hidden="true" focusable="false">
-<defs><linearGradient id="nhanes-back" x2="1" y2="0.88"><stop offset="0" stop-color="#f5f2ff"/><stop offset="0.5" stop-color="#eae3ff"/><stop offset="1" stop-color="#f5f2ff"/></linearGradient><linearGradient id="nhanes-top" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eae3ff"/><stop offset="1" stop-color="#c8b4ff"/></linearGradient><linearGradient id="nhanes-column" x2="1" y2="0"><stop offset="0" stop-color="#c8b4ff"/><stop offset="0.2" stop-color="#7243e4"/><stop offset="0.4" stop-color="#5224b7"/><stop offset="0.6" stop-color="#936cf3"/><stop offset="0.8" stop-color="#a585fa"/><stop offset="1" stop-color="#7243e4"/></linearGradient><linearGradient id="nhanes-side" x2="1" y2="0.8"><stop offset="0" stop-color="#c8b4ff"/><stop offset="0.5" stop-color="#936cf3"/><stop offset="1" stop-color="#7243e4"/></linearGradient><linearGradient id="nhanes-right" x2="1" y2="0.75"><stop offset="0" stop-color="#7243e4"/><stop offset="1" stop-color="#5224b7"/></linearGradient><linearGradient id="nhanes-bright" x2="1" y2="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eae3ff"/><stop offset="1" stop-color="#c8b4ff"/></linearGradient><linearGradient id="nhanes-base" x2="1" y2="0"><stop offset="0" stop-color="#c8b4ff"/><stop offset="0.25" stop-color="#7243e4"/><stop offset="0.5" stop-color="#5224b7"/><stop offset="0.75" stop-color="#936cf3"/><stop offset="1" stop-color="#c8b4ff"/></linearGradient><linearGradient id="nhanes-glass" x2="1" y2="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eae3ff"/><stop offset="1" stop-color="#a585fa"/></linearGradient><linearGradient id="nhanes-cap" x2="1" y2="0.4"><stop offset="0" stop-color="#c8b4ff"/><stop offset="1" stop-color="#936cf3"/></linearGradient><filter id="nhanes-blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter><pattern id="nhanes-grid" width="76" height="38" patternUnits="userSpaceOnUse"><path fill="none" d="M0 0L76 38M0 38L76 0" stroke="#936cf3" stroke-opacity=".18" stroke-width=".8"/><circle cx="38" cy="19" r="1.65" fill="#936cf3" opacity=".3"/></pattern></defs>
-<rect x="0" y="0" width="480" height="254" fill="url(#nhanes-back)" rx="0"/>
-<rect x="0" y="0" width="480" height="254" fill="url(#nhanes-grid)" rx="0"/>
-<ellipse cx="238" cy="208" rx="125" ry="20" fill="#5224b7" opacity=".26" filter="url(#nhanes-blur)"/>
-<g class="iso-link" style="--iso-delay:1.55s">
-<path d="M-20 82L56 120L126 85L198 121" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-20 82L56 120L126 85L198 121" fill="none" stroke="#936cf3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M-20 82L56 120L126 85L198 121" fill="none" stroke="#6034d0" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="126" cy="85" rx="12" ry="6.959999999999999" fill="#936cf3" opacity=".18"/>
-<ellipse cx="126" cy="85" rx="8" ry="5.04" fill="white" />
-<ellipse cx="126" cy="85" rx="6" ry="3.5999999999999996" fill="#936cf3" />
-</g>
-<g class="iso-link" style="--iso-delay:2.45s">
-<path d="M286 169L384 218L484 168" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M286 169L384 218L484 168" fill="none" stroke="#936cf3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M286 169L384 218L484 168" fill="none" stroke="#6034d0" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="384" cy="218" rx="12" ry="6.959999999999999" fill="#936cf3" opacity=".18"/>
-<ellipse cx="384" cy="218" rx="8" ry="5.04" fill="white" />
-<ellipse cx="384" cy="218" rx="6" ry="3.5999999999999996" fill="#936cf3" />
-</g>
-<path d="M241 222l-131 -65.5v9l131 65.5z" fill="url(#nhanes-side)" />
-<path d="M241 222l131 -65.5v9l-131 65.5z" fill="url(#nhanes-right)" />
-<path d="M241 222l-131 -65.5 131 -65.5 131 65.5z" fill="url(#nhanes-bright)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M241 222v9" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<g class="iso-bar" style="--iso-delay:65ms;--iso-axis:154px 194px;--iso-height:40px">
-<path class="iso-left" d="M154 154l-21 -10.5v40l21 10.5z" fill="url(#nhanes-side)" />
-<path class="iso-right" d="M154 154l21 -10.5v40l-21 10.5z" fill="url(#nhanes-right)" />
-<path class="iso-cap" d="M154 154l-21 -10.5 21 -10.5 21 10.5z" fill="url(#nhanes-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path class="iso-seam" d="M154 154v40" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-bar" style="--iso-delay:157ms;--iso-axis:197px 198px;--iso-height:63px">
-<path class="iso-left" d="M197 135l-21 -10.5v63l21 10.5z" fill="url(#nhanes-cap)" />
-<path class="iso-right" d="M197 135l21 -10.5v63l-21 10.5z" fill="url(#nhanes-side)" />
-<path class="iso-cap" d="M197 135l-21 -10.5 21 -10.5 21 10.5z" fill="url(#nhanes-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path class="iso-seam" d="M197 135v63" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-bar" style="--iso-delay:249ms;--iso-axis:240px 202px;--iso-height:49px">
-<path class="iso-left" d="M240 153l-21 -10.5v49l21 10.5z" fill="url(#nhanes-side)" />
-<path class="iso-right" d="M240 153l21 -10.5v49l-21 10.5z" fill="url(#nhanes-right)" />
-<path class="iso-cap" d="M240 153l-21 -10.5 21 -10.5 21 10.5z" fill="url(#nhanes-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path class="iso-seam" d="M240 153v49" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-bar" style="--iso-delay:341ms;--iso-axis:283px 206px;--iso-height:92px">
-<path class="iso-left" d="M283 114l-21 -10.5v92l21 10.5z" fill="url(#nhanes-cap)" />
-<path class="iso-right" d="M283 114l21 -10.5v92l-21 10.5z" fill="url(#nhanes-side)" />
-<path class="iso-cap" d="M283 114l-21 -10.5 21 -10.5 21 10.5z" fill="url(#nhanes-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path class="iso-seam" d="M283 114v92" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-bar" style="--iso-delay:433ms;--iso-axis:326px 210px;--iso-height:124px">
-<path class="iso-left" d="M326 86l-21 -10.5v124l21 10.5z" fill="url(#nhanes-side)" />
-<path class="iso-right" d="M326 86l21 -10.5v124l-21 10.5z" fill="url(#nhanes-right)" />
-<path class="iso-cap" d="M326 86l-21 -10.5 21 -10.5 21 10.5z" fill="url(#nhanes-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path class="iso-seam" d="M326 86v124" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<path pathLength="100" class="iso-plot" d="M96 140L161 89L217 103L280 50L347 59L400 22" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path pathLength="100" class="iso-plot" d="M96 140L161 89L217 103L280 50L347 59L400 22" fill="none" stroke="#5224b7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M96 140L161 89L217 103L280 50L347 59L400 22" pathLength="100" fill="none" stroke="#f2edff" stroke-linecap="round" stroke-width="2.3" opacity="0" class="iso-scan"/>
-<g class="iso-sample" style="--iso-delay:330ms;--iso-mark:0ms">
-<ellipse cx="96" cy="140" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="96" cy="140" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<g class="iso-sample" style="--iso-delay:522ms;--iso-mark:68ms">
-<ellipse cx="161" cy="89" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="161" cy="89" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<g class="iso-sample" style="--iso-delay:655ms;--iso-mark:136ms">
-<ellipse cx="217" cy="103" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="217" cy="103" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<g class="iso-sample" style="--iso-delay:845ms;--iso-mark:204ms">
-<ellipse cx="280" cy="50" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="280" cy="50" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<g class="iso-sample" style="--iso-delay:1002ms;--iso-mark:272ms">
-<ellipse cx="347" cy="59" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="347" cy="59" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<g class="iso-sample" style="--iso-delay:1150ms;--iso-mark:340ms">
-<ellipse cx="400" cy="22" rx="7.4" ry="7.4" fill="white" />
-<ellipse cx="400" cy="22" rx="4.7" ry="4.7" fill="#7243e4" />
-</g>
-<path class="iso-star" d="M91 56h12M97 50v12" fill="none" stroke="#936cf3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-star" d="M401 123h10M406 118v10" fill="none" stroke="#936cf3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
-</div>
-      <div class="card-body">
-       <p class="kind">Analyse statistique</p>
-       <h3>L’enquête NHANES sous R</h3>
-       <p>Entre l’âge et l’IMC, quelle variable est la plus liée à la pression systolique&nbsp;? J’ai étudié cette question sur 382 dossiers complets.</p>
-       <ul class="tags"><li>R</li><li>dplyr</li><li>ggplot2</li></ul>
-       <button class="open" data-project="nhanes" aria-haspopup="dialog">Comparer les résultats <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
-      </div>
-    </article>
-    <article class="project" data-category="snow">
-      <div class="cover teal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 254" class="iso-art" aria-hidden="true" focusable="false">
-<defs><linearGradient id="snowgames-back" x2="1" y2="0.88"><stop offset="0" stop-color="#effdfc"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#effdfc"/></linearGradient><linearGradient id="snowgames-top" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-column" x2="1" y2="0"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.2" stop-color="#009d99"/><stop offset="0.4" stop-color="#036367"/><stop offset="0.6" stop-color="#36c3b5"/><stop offset="0.8" stop-color="#70e3dd"/><stop offset="1" stop-color="#009d99"/></linearGradient><linearGradient id="snowgames-side" x2="1" y2="0.8"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.5" stop-color="#36c3b5"/><stop offset="1" stop-color="#009d99"/></linearGradient><linearGradient id="snowgames-right" x2="1" y2="0.75"><stop offset="0" stop-color="#009d99"/><stop offset="1" stop-color="#036367"/></linearGradient><linearGradient id="snowgames-bright" x2="1" y2="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-base" x2="1" y2="0"><stop offset="0" stop-color="#77e1d5"/><stop offset="0.25" stop-color="#009d99"/><stop offset="0.5" stop-color="#036367"/><stop offset="0.75" stop-color="#36c3b5"/><stop offset="1" stop-color="#77e1d5"/></linearGradient><linearGradient id="snowgames-glass" x2="1" y2="0.85"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#d4f4f1"/><stop offset="1" stop-color="#70e3dd"/></linearGradient><linearGradient id="snowgames-cap" x2="1" y2="0.4"><stop offset="0" stop-color="#77e1d5"/><stop offset="1" stop-color="#36c3b5"/></linearGradient><filter id="snowgames-blur" x="-60%" y="-100%" width="220%" height="300%"><feGaussianBlur stdDeviation="9"/></filter><pattern id="snowgames-grid" width="76" height="38" patternUnits="userSpaceOnUse"><path fill="none" d="M0 0L76 38M0 38L76 0" stroke="#36c3b5" stroke-opacity=".18" stroke-width=".8"/><circle cx="38" cy="19" r="1.65" fill="#36c3b5" opacity=".3"/></pattern></defs>
-<rect x="0" y="0" width="480" height="254" fill="url(#snowgames-back)" rx="0"/>
-<rect x="0" y="0" width="480" height="254" fill="url(#snowgames-grid)" rx="0"/>
-<g class="iso-link" style="--iso-delay:0.72s">
-<path d="M-14 154L79 107L193 164" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M-14 154L79 107L193 164" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M-14 154L79 107L193 164" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="79" cy="107" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
-<ellipse cx="79" cy="107" rx="8" ry="5.04" fill="white" />
-<ellipse cx="79" cy="107" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
-</g>
-<g class="iso-link" style="--iso-delay:2.05s">
-<path d="M79 246L166 202L219 229L305 186" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M79 246L166 202L219 229L305 186" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M79 246L166 202L219 229L305 186" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="166" cy="202" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
-<ellipse cx="166" cy="202" rx="8" ry="5.04" fill="white" />
-<ellipse cx="166" cy="202" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
-</g>
-<g class="iso-link" style="--iso-delay:1.53s">
-<path d="M297 123L418 62L495 101" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M297 123L418 62L495 101" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M297 123L418 62L495 101" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="418" cy="62" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
-<ellipse cx="418" cy="62" rx="8" ry="5.04" fill="white" />
-<ellipse cx="418" cy="62" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
-</g>
-<g class="iso-link" style="--iso-delay:2.85s">
-<path d="M284 179L344 209L396 183L490 230" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M284 179L344 209L396 183L490 230" fill="none" stroke="#36c3b5" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-packet" d="M284 179L344 209L396 183L490 230" fill="none" stroke="#00796c" stroke-linecap="round" stroke-width="3.6" pathLength="100" opacity="0"/>
-<ellipse cx="396" cy="183" rx="12" ry="6.959999999999999" fill="#36c3b5" opacity=".18"/>
-<ellipse cx="396" cy="183" rx="8" ry="5.04" fill="white" />
-<ellipse cx="396" cy="183" rx="6" ry="3.5999999999999996" fill="#36c3b5" />
-</g>
-<ellipse cx="242" cy="193" rx="114" ry="29" fill="#036367" opacity=".26" filter="url(#snowgames-blur)"/>
-<g class="iso-box" style="--iso-delay:100ms;--iso-x:0px;--iso-y:-3px">
-<g class="iso-assembly">
-<path d="M239 112l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
-<path d="M239 112l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
-<path d="M239 112l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M239 112v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M185 86l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M208 73.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M195 121v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M199 123v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M203 125v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-</g>
-<g class="iso-box" style="--iso-delay:205ms;--iso-x:-17px;--iso-y:1px">
-<g class="iso-assembly">
-<path d="M181 141l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
-<path d="M181 141l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
-<path d="M181 141l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M181 141v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M127 115l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M150 102.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M137 150v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M141 152v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M145 154v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-</g>
-<g class="iso-box" style="--iso-delay:310ms;--iso-x:17px;--iso-y:1px">
-<g class="iso-assembly">
-<path d="M297 141l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
-<path d="M297 141l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
-<path d="M297 141l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M297 141v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M243 115l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M266 102.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M253 150v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M257 152v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M261 154v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-</g>
-<g class="iso-box" style="--iso-delay:415ms;--iso-x:0px;--iso-y:12px">
-<g class="iso-assembly">
-<path d="M239 170l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
-<path d="M239 170l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
-<path d="M239 170l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M239 170v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M185 144l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M208 131.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M195 179v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M199 181v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M203 183v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-</g>
-<g class="iso-box" style="--iso-delay:520ms;--iso-x:0px;--iso-y:-13px">
-<g class="iso-assembly">
-<path d="M239 80l-54 -27v52l54 27z" fill="url(#snowgames-side)" />
-<path d="M239 80l54 -27v52l-54 27z" fill="url(#snowgames-right)" />
-<path d="M239 80l-54 -27 54 -27 54 27z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M239 80v52" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M185 54l54 27 54 -27" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M208 41.5l54 27v18" fill="none" stroke="#fff9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M195 89v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M199 91v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-<path d="M203 93v8" fill="none" stroke="#e7fffe" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-</g>
-<g class="iso-satellite" style="--iso-delay:-1.23s">
-<path d="M374 109l-17 -8.5v15l17 8.5z" fill="url(#snowgames-side)" />
-<path d="M374 109l17 -8.5v15l-17 8.5z" fill="url(#snowgames-right)" />
-<path d="M374 109l-17 -8.5 17 -8.5 17 8.5z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M374 109v15" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<g class="iso-satellite" style="--iso-delay:-2.33s">
-<path d="M107 167l-12 -6v12l12 6z" fill="url(#snowgames-side)" />
-<path d="M107 167l12 -6v12l-12 6z" fill="url(#snowgames-right)" />
-<path d="M107 167l-12 -6 12 -6 12 6z" fill="url(#snowgames-top)" stroke="white" stroke-width="1.15" stroke-linejoin="round"/>
-<path d="M107 167v12" fill="none" stroke="#fff9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-</g>
-<path class="iso-star" d="M125 64h10M130 59v10" fill="none" stroke="#36c3b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-<path class="iso-star" d="M318 46h14M325 39v14" fill="none" stroke="#36c3b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-</svg>
-</div>
-      <div class="card-body">
-       <p class="kind">Développement full-stack</p>
-       <h3>SnowGames</h3>
-       <p>J’ai développé une boutique en ligne avec React, Laravel et MySQL. Son tableau de bord suit les commandes et son chatbot renseigne les clients sur 58 produits.</p>
-       <ul class="tags"><li>React</li><li>Laravel</li><li>MySQL</li><li>Chart.js</li></ul>
-       <button class="open" data-project="snow" aria-haspopup="dialog">Explorer SnowGames <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
-      </div>
-    </article>
-   </div>
+  </div>
+  <p class="sr-only" id="results" aria-live="polite"></p>
+  <div class="cards">
+   <article class="project" data-category="etl" data-reveal>
+    <div class="cover"><img src="assets/pipeline.svg" alt="" width="480" height="240" decoding="async"></div>
+    <div class="card-body">
+     <p class="eyebrow" data-fr="Data Engineering">Data Engineering</p>
+     <h3 data-fr="De Wikipédia à Power BI">Wikipedia to Power BI</h3>
+     <p class="project-desc" data-fr="J’ai automatisé l’extraction de tableaux Wikipédia en Python, puis agrégé les données dans Snowflake pour alimenter un tableau de bord Power BI.">I built an ETL pipeline that scrapes Wikipedia tables with Python, aggregates the data in Snowflake and feeds a Power BI dashboard.</p>
+     <ul class="tags"><li>Python</li><li>Snowflake</li><li>SQL</li><li>Power BI</li></ul>
+     <button data-project="etl" aria-haspopup="dialog"><span data-fr="Explorer le pipeline">Explore pipeline</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    </div>
+   </article>
+   <article class="project" data-category="nhanes" data-reveal>
+    <div class="cover"><img src="assets/nhanes.svg" alt="" width="480" height="240" decoding="async"></div>
+    <div class="card-body">
+     <p class="eyebrow" data-fr="Analyse statistique">Statistical Analysis</p>
+     <h3 data-fr="Analyse statistique NHANES">NHANES Statistical Analysis</h3>
+     <p class="project-desc" data-fr="Sur 382 dossiers complets étudiés sous R, la pression systolique était davantage corrélée à l’âge qu’à l’IMC.">I analyzed 382 complete records in R. Systolic blood pressure correlated more strongly with age than with BMI in this sample.</p>
+     <ul class="tags"><li>R</li><li>dplyr</li><li>ggplot2</li></ul>
+     <button data-project="nhanes" aria-haspopup="dialog"><span data-fr="Comparer les résultats">Compare results</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    </div>
+   </article>
+   <article class="project" data-category="snow" data-reveal>
+    <div class="cover"><img src="assets/snowgames.svg" alt="" width="480" height="240" decoding="async"></div>
+    <div class="card-body">
+     <p class="eyebrow" data-fr="Développement full-stack">Full-Stack Development</p>
+     <h3 data-fr="SnowGames">SnowGames</h3>
+     <p class="project-desc" data-fr="J’ai développé une boutique en ligne avec un tableau de bord de suivi des commandes et un chatbot qui renseigne sur les prix et le stock de 58 produits.">I built an online store with an admin dashboard for tracking orders and a chatbot that checks prices and stock for 58 products.</p>
+     <ul class="tags"><li>React</li><li>Laravel</li><li>MySQL</li><li>Chart.js</li></ul>
+     <button data-project="snow" aria-haspopup="dialog"><span data-fr="Découvrir SnowGames">Explore SnowGames</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    </div>
+   </article>
+  </div>
  </section>
 
- <section id="competences" class="soft" aria-labelledby="skills-title"><div class="wrap section skill-layout">
-   <div class="skills-intro"><h2 id="skills-title">Compétences<span>.</span></h2>
-    <div class="sculpture" aria-hidden="true">
-      <canvas class="cloud"></canvas>
-      <div class="labelline"><b></b><span>Ingénierie des données</span></div>
+ <section id="competences" class="section band">
+  <div class="wrap">
+   <h2><span data-fr="Compétences techniques">Technical skills</span><span class="period" aria-hidden="true">.</span></h2>
+   <div class="skill-layout" data-reveal>
+    <div class="skill-figure">
+     <canvas class="sculpture" aria-hidden="true"></canvas>
+     <strong class="skill-current">Data Engineering</strong>
+     <div class="skill-keys" role="group" aria-label="Select a visualization" data-fr-label="Choisir une visualisation"></div>
     </div>
-   </div>
-   <div class="skill-list">
-    <div><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><div><h3>Ingénierie des données</h3><p>Python, pandas, Beautiful Soup, API REST, pipelines ETL, Git</p></div></div>
-    <div><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><div><h3>SQL et stockage</h3><p>Snowflake, MySQL, jointures, agrégations, sous-requêtes et transactions</p></div></div>
-    <div><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"/><path d="M4 18v3"/><path d="M8 14v7"/></svg><div><h3>Analyse et visualisation</h3><p>Power BI, R, dplyr, ggplot2, Jupyter</p></div></div>
-    <div><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></svg><div><h3>Statistiques</h3><p>Probabilités, tests d’hypothèses, intervalles de confiance et régression linéaire</p></div></div>
-    <div><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg><div><h3>Développement full-stack</h3><p>React, Chart.js, Laravel, PHP, MySQL, HTML, CSS et Bootstrap</p></div></div>
-   </div>
- </div></section>
-
- <section class="wrap section" id="parcours" aria-labelledby="journey">
-   <h2 id="journey">Mon parcours<span>.</span></h2>
-   <div class="timeline">
-    <div>
-     <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Formation</h3>
-     <div class="event"><p class="time">2026 – 2027 · En cours</p>
-     <h4>Bachelor en ingénierie des données et intelligence artificielle</h4><p>École supérieure de technologie d’Agadir<br>Université Ibn Zohr</p></div>
-     <div class="event"><p class="time">2024 – 2026</p><h4>DUT en génie informatique</h4><p>École supérieure de technologie de Guelmim</p></div>
-     <div class="languages">
-      <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>Langues</h3>
-      <dl><div><dt>Arabe</dt><dd>Langue maternelle</dd></div><div><dt>Français</dt><dd>B2 · TCF</dd></div><div><dt>Anglais</dt><dd>B2 · EF SET</dd></div></dl>
+    <div class="skill-list">
+     <div class="skill-row">
+      <span class="tool-icon"><svg class="ico i-pipeline" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6h7M6 10v8h7M4 3h4a2 2 0 0 1 2 2v4H4ZM14 15h6v6h-6zM19 4a2 2 0 1 1-.01 0Z"/></svg></span>
+      <div><h3><span data-fr="Ingénierie des données">Data Engineering</span></h3><p data-fr="Python, pandas, BeautifulSoup, API REST, pipelines ETL, Git">Python, pandas, BeautifulSoup, REST APIs, ETL pipelines, Git</p></div>
      </div>
-    </div>
-    <div>
-     <h3><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>Expériences professionnelles</h3>
-     <div class="event"><p class="time">Avril – Juin 2026</p><h4>Stage en développement mobile</h4><strong>Préfecture d’Agadir Ida-Outanane</strong>
-      <p>Application Flutter reliée à une API Spring Boot pour suivre les demandes d’assistance. Une jointure SQL entre trois tables GLPI permet d’afficher le statut du ticket et le technicien affecté.</p>
-      <a href="https://github.com/MizouAk/GLPI_Notifications/tree/push-fixes" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Voir le code sur GitHub</a>
+     <div class="skill-row">
+      <span class="tool-icon"><svg class="ico i-database" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6a8 3.5 0 1 1-16 0 8 3.5 0 1 1 16 0ZM4 6v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0"/></svg></span>
+      <div><h3><span data-fr="Bases de données &amp; SQL">Databases &amp; SQL</span></h3><p data-fr="Snowflake, MySQL, requêtes SQL, jointures, agrégations, sous-requêtes, transactions">Snowflake, MySQL, SQL queries, joins, aggregations, subqueries, transactions</p></div>
      </div>
-     <div class="event"><p class="time">Juillet 2025</p><h4>Stage en développement web</h4><strong>Miza Équipement, Agadir</strong>
-      <p>Développement du catalogue et des comptes clients en PHP et MySQL sous XAMPP. Interface de recherche et panier en HTML, CSS et Bootstrap.</p>
-      <a href="https://github.com/MizouAk/Project-for-Stage-1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Voir le code sur GitHub</a>
+     <div class="skill-row">
+      <span class="tool-icon"><svg class="ico i-chart" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16V9m5 7V5m5 11v-4"/></svg></span>
+      <div><h3><span data-fr="Analyse &amp; visualisation">Data Analytics &amp; Visualization</span></h3><p data-fr="Power BI, R, dplyr, ggplot2, Jupyter">Power BI, R, dplyr, ggplot2, Jupyter</p></div>
+     </div>
+     <div class="skill-row">
+      <span class="tool-icon"><svg class="ico i-stats" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c7 0 5-13 10-13s3 13 10 13M2 21h20M12 12v2m0 3v1"/></svg></span>
+      <div><h3><span data-fr="Statistiques">Statistics</span></h3><p data-fr="Probabilités, tests d’hypothèses, intervalles de confiance, régression linéaire">Probability, hypothesis testing, confidence intervals, linear regression</p></div>
+     </div>
+     <div class="skill-row">
+      <span class="tool-icon"><svg class="ico i-code" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 3l-4 18"/></svg></span>
+      <div><h3><span data-fr="Développement full-stack">Full-Stack Development</span></h3><p data-fr="React, Laravel, PHP, MySQL, HTML, CSS, Bootstrap, Chart.js">React, Laravel, PHP, MySQL, HTML, CSS, Bootstrap, Chart.js</p></div>
      </div>
     </div>
    </div>
+  </div>
+ </section>
+ <section id="parcours" class="wrap section experience">
+  <h2><span data-fr="Formation et expérience">Education &amp; experience</span><span class="period" aria-hidden="true">.</span></h2>
+  <div class="timeline-grid">
+   <div>
+    <h3><svg class="ico i-education" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-6 11 6-11 6Zm4 2.5v6.2q7 5.6 14 0v-6.2M22 10v7"/></svg><span data-fr="Formation">Education</span></h3>
+    <ol>
+     <li class="event" data-reveal>
+      <p class="date" data-fr="2026 – 2027  ·  En cours">2026 – 2027  ·  In progress</p>
+      <h4 data-fr="Bachelor en ingénierie des données et intelligence artificielle">Bachelor in Data Engineering and Artificial Intelligence</h4>
+      <p class="org">EST Agadir · <span data-fr="Université Ibn Zohr">Ibn Zohr University</span></p>
+     </li>
+     <li class="event" data-reveal>
+      <p class="date" data-fr="2024 – 2026">2024 – 2026</p>
+      <h4 data-fr="DUT en génie informatique">DUT in Computer Engineering</h4>
+      <p class="org">EST Guelmim</p>
+     </li>
+    </ol>
+    <div class="languages" data-reveal>
+     <h3><svg class="ico i-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 4.7-6 15.3 0 20 6-4.7 6-15.3 0-20"/></svg><span data-fr="Langues">Languages</span></h3>
+     <dl>
+      <div><dt data-fr="Arabe">Arabic</dt><dd data-fr="Langue maternelle">Native</dd></div>
+      <div><dt data-fr="Français">French</dt><dd>B2 · TCF</dd></div>
+      <div><dt data-fr="Anglais">English</dt><dd>B2 · EF SET</dd></div>
+     </dl>
+    </div>
+   </div>
+   <div>
+    <h3><svg class="ico i-briefcase" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/></svg><span data-fr="Expérience">Experience</span></h3>
+    <ol>
+     <li class="event" data-reveal>
+      <p class="date" data-fr="Avril – Juin 2026">Apr – Jun 2026</p>
+      <h4 data-fr="Stage en développement mobile">Mobile Development Intern</h4>
+      <p class="org">Préfecture d’Agadir Ida-Outanane</p>
+      <p class="responsibility" data-fr="J’ai relié une application Flutter à une API Spring Boot. Une jointure SQL entre trois tables GLPI affiche le statut de chaque ticket et le technicien affecté.">I connected a Flutter app to a Spring Boot API to track support tickets. A SQL join across three GLPI tables shows each ticket’s status and assigned technician.</p>
+      <a class="outlink" target="_blank" href="https://github.com/MizouAk/GLPI_Notifications/tree/push-fixes" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-fr="Voir le code">View code</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     </li>
+     <li class="event" data-reveal>
+      <p class="date" data-fr="Juillet 2025">Jul 2025</p>
+      <h4 data-fr="Stage en développement web">Web Development Intern</h4>
+      <p class="org">Miza Équipement · Agadir</p>
+      <p class="responsibility" data-fr="J’ai développé le catalogue et les comptes clients en PHP et MySQL, ainsi que les interfaces de recherche et de panier en HTML, CSS et Bootstrap.">I built the product catalog and customer accounts in PHP and MySQL, then created the search and shopping cart interfaces with HTML, CSS and Bootstrap.</p>
+      <a class="outlink" target="_blank" href="https://github.com/MizouAk/Project-for-Stage-1" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span data-fr="Voir le code">View code</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     </li>
+    </ol>
+   </div>
+  </div>
+ </section>
+ <section id="certifications" class="section band">
+  <div class="wrap">
+   <h2><span data-fr="Certifications IBM">IBM certifications</span><span class="period" aria-hidden="true">.</span></h2>
+   <div class="certs">
+    <a class="cert" href="https://coursera.org/verify/C92692XG0X36" target="_blank" rel="noopener noreferrer" data-reveal>
+      <div class="cert-meta"><span class="ibm">IBM</span><span data-fr="Sept. 2026">Sep 2026</span></div>
+      <h3>Python Project for Data Engineering</h3>
+      <span class="outlink"><span data-fr="Vérifier le certificat">Verify credential</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+    <a class="cert" href="https://coursera.org/verify/SI23AGXKT12J" target="_blank" rel="noopener noreferrer" data-reveal>
+      <div class="cert-meta"><span class="ibm">IBM</span><span data-fr="Sept. 2026">Sep 2026</span></div>
+      <h3>Databases and SQL for Data Science with Python</h3>
+      <span class="outlink"><span data-fr="Vérifier le certificat">Verify credential</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+    <a class="cert" href="https://coursera.org/verify/QZ2MFXLJK9UR" target="_blank" rel="noopener noreferrer" data-reveal>
+      <div class="cert-meta"><span class="ibm">IBM</span><span data-fr="Sept. 2026">Sep 2026</span></div>
+      <h3>Python for Data Science, AI &amp; Development</h3>
+      <span class="outlink"><span data-fr="Vérifier le certificat">Verify credential</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+    </a>
+   </div>
+  </div>
  </section>
 
- <section id="certifications" class="wrap section" aria-labelledby="cert-title">
-  <h2 id="cert-title">Certifications<span>.</span></h2>
-  <div class="credentials">
-    <a href="https://coursera.org/verify/C92692XG0X36" target="_blank" rel="noopener noreferrer"><span class="ibm">IBM</span><strong lang="en">Python Project for Data Engineering</strong><span class="cert-date">Septembre 2026</span><span class="verify"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Vérifier</span></a>
-    <a href="https://coursera.org/verify/SI23AGXKT12J" target="_blank" rel="noopener noreferrer"><span class="ibm">IBM</span><strong lang="en">Databases and SQL for Data Science with Python</strong><span class="cert-date">Septembre 2026</span><span class="verify"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Vérifier</span></a>
-    <a href="https://coursera.org/verify/QZ2MFXLJK9UR" target="_blank" rel="noopener noreferrer"><span class="ibm">IBM</span><strong lang="en">Python for Data Science, AI &amp; Development</strong><span class="cert-date">Septembre 2026</span><span class="verify"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Vérifier</span></a>
+ <section id="contact" class="section contact">
+  <div class="wrap" data-reveal>
+    <h2><span data-fr="Me contacter">Get in touch</span><span class="period" aria-hidden="true">.</span></h2>
+    <p data-fr="Je cherche un stage de trois mois en data engineering ou en analyse de données, du 1er avril au 30 juin 2027.">I’m looking for a three-month internship in data engineering or analytics from April 1 to June 30, 2027.</p>
+    <div class="address">
+     <a href="mailto:akrammizou00@gmail.com">akrammizou00@gmail.com</a>
+     <button class="copy" aria-label="Copy email address" data-fr-label="Copier l’adresse e-mail" hidden><svg class="ico i-copy" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2ZM16 4v-.2A1.8 1.8 0 0 0 14.2 2h-10A2.2 2.2 0 0 0 2 4.2v10A1.8 1.8 0 0 0 3.8 16H4"/></svg><svg class="ico i-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></button>
+     <span id="copied" role="status"></span>
+    </div>
+    <a class="button primary" href="mailto:akrammizou00@gmail.com"><svg class="ico i-mail" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg><span data-fr="Envoyer un e-mail">Send an email</span></a>
   </div>
  </section>
 </main>
-<footer id="contact">
-  <div class="wrap">
-   <div class="contact-main"><div><h2>Me contacter<span>.</span></h2>
-    <p>Je cherche un stage de trois mois en data engineering ou en analyse de données, du 1<sup>er</sup> avril au 30 juin 2027.</p></div>
-    <div class="address">
-     <a href="mailto:akrammizou00@gmail.com"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>akrammizou00@gmail.com</a>
-     <button class="copy" aria-label="Copier l’adresse e-mail" title="Copier l’adresse e-mail"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button><span role="status" id="copied"></span>
-    </div>
-   </div>
-   <div class="footline"><span>Akram Mizou &nbsp;·&nbsp; Agadir, Maroc</span>
-    <div class="socials"><a href="https://github.com/MizouAk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a><a href="https://www.linkedin.com/in/akram-mizou-07a396373/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21 1H3a2 2 0 0 0-2 2v18c0 1.1.9 2 2 2h18a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2ZM7.7 19.5H4.4V9.2h3.3zM6 7.8a1.92 1.92 0 1 1 .01-3.84A1.92 1.92 0 0 1 6 7.8zm13.6 11.7h-3.2v-5c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.1H9.4V9.2h3.1v1.4c.4-.8 1.5-1.7 3.1-1.7 3.4 0 4 2.1 4 4.9z"/></svg> LinkedIn</a></div>
-   </div>
-  </div>
+<footer>
+ <div class="wrap">
+  <a href="#accueil" class="brand"><img src="assets/am.svg" width="58" height="38" alt="Akram Mizou"></a>
+  <span>Akram Mizou <b>·</b> <span data-fr="Agadir, Maroc">Agadir, Morocco</span></span>
+  <div class="socials"><a href="https://github.com/MizouAk" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/akram-mizou-07a396373/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M21 1H3a2 2 0 0 0-2 2v18c0 1.1.9 2 2 2h18a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2ZM7.7 19.5H4.4V9.2h3.3zM6 7.8a1.92 1.92 0 1 1 .01-3.84A1.92 1.92 0 0 1 6 7.8zm13.6 11.7h-3.2v-5c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.1H9.4V9.2h3.1v1.4c.4-.8 1.5-1.7 3.1-1.7 3.4 0 4 2.1 4 4.9z"/></svg>LinkedIn</a></div>
+  <a class="back" href="#accueil" aria-label="Back to top" data-fr-label="Retour en haut"><svg class="ico i-up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+ </div>
 </footer>
 <dialog id="detail" aria-labelledby="detail-title"></dialog>
 </body>

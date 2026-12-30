@@ -1,86 +1,141 @@
-'use strict';
-const menuButton = document.querySelector('.toggle');
-const nav = document.getElementById('navigation');
-function setMenu(open) {
-  nav.classList.toggle('shown', open);
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-}
-menuButton.addEventListener('click', event => {
-  setMenu(!nav.classList.contains('shown'));
-  if (nav.classList.contains('shown') && event.detail === 0) nav.querySelector('a').focus();
-});
-document.addEventListener('click', event => {
-  if (!menuButton.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('shown')) {
-    setMenu(false);
-    menuButton.focus();
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const $ = selector => document.querySelector(selector);
+  const all = selector => Array.from(document.querySelectorAll(selector));
+  const nav = $('#navigation'), menu = $('.toggle');
+  const desktop = matchMedia('(min-width: 961px)');
+  const indicator = $('.indicator');
+  const navLinks = all('nav a');
+  const sections = navLinks.map(link => $(link.hash));
+  const inFrench = () => root.lang === 'fr';
+
+  function setMenu(open) {
+    nav.classList.toggle('shown', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', inFrench() ? open ? 'Fermer le menu' : 'Ouvrir le menu' : open ? 'Close menu' : 'Open menu');
   }
-});
-document.querySelector('header').addEventListener('focusout', event => {
-  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
-});
-matchMedia('(max-width:980px)').addEventListener('change', () => setMenu(false));
-const links = [...nav.querySelectorAll('a')];
-const sections = links.map(link => document.querySelector(link.hash));
-let lastActive;
-function markSection() {
-  const position = Math.min(innerHeight * 0.32, 230);
-  let active = sections.filter(section => section.getBoundingClientRect().top <= position).length-1;
-  if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight-2) active = links.length-1;
-  if (lastActive === active) return;
-  links.forEach((link, i) => {
-    if (i === active) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+  function highlight() {
+    const threshold = Math.min(230, window.innerHeight * .32);
+    let index = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= threshold) index = i;
+    });
+    if (Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2) {
+      const certTop = $('#certifications').getBoundingClientRect().top;
+      index = location.hash === '#certifications' && certTop >= $('header').offsetHeight-2
+        ? sections.length - 2 : sections.length - 1;
+    }
+    navLinks.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    const target = navLinks[index];
+    const contact = $('.contact-link');
+    if (target.hash === '#contact') contact.setAttribute('aria-current','location');
+    else contact.removeAttribute('aria-current');
+    indicator.style.opacity = target.offsetWidth ? 1 : 0;
+    if (target.offsetWidth) {
+      indicator.style.width = target.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + target.offsetLeft + 'px)';
+    }
+  }
+  let requested = false;
+  function scheduleHighlight() {
+    if (requested) return;
+    requested = true;
+    requestAnimationFrame(() => { requested = false; highlight(); });
+  }
+  window.addEventListener('scroll',scheduleHighlight,{passive:true});
+  window.addEventListener('resize',scheduleHighlight);
+  window.addEventListener('hashchange',scheduleHighlight);
+  document.fonts.ready.then(highlight);
+  menu.hidden = false;
+  menu.addEventListener('click', () => {
+    const open = !nav.classList.contains('shown');
+    setMenu(open);
+    if (open) navLinks[0].focus({preventScroll:true});
   });
-  lastActive = active;
-}
-window.addEventListener('scroll', markSection, {passive:true});
-window.addEventListener('resize', markSection);
-markSection();
+  document.addEventListener('click',event => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && nav.classList.contains('shown')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener('focusin',event => {
+    if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+  });
+  desktop.addEventListener('change', () => setMenu(false));
+  const filters = all('[data-filter]'), cards = all('[data-category]');
+  $('.filters').hidden = false;
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(f => f.setAttribute('aria-pressed', String(f === button)));
+    const key = button.dataset.filter;
+    cards.forEach(card => { card.hidden = key !== 'all' && card.dataset.category !== key; });
+    $('.cards').classList.toggle('single',key !== 'all');
+    const single = cards.find(card => !card.hidden);
+    $('#results').textContent = key === 'all'
+      ? (inFrench() ? 'Les trois projets sont affichés.' : 'Showing all three projects.')
+      : (inFrench() ? 'Projet affiché · ' : 'Showing ') + single.querySelector('h3').textContent;
+    highlight();
+  }));
 
-const projects = Array.from(document.querySelectorAll('[data-category]'));
-const filters = Array.from(document.querySelectorAll('[data-filter]'));
-filters.forEach(button => button.addEventListener('click', () => {
-  const category = button.dataset.filter;
-  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  projects.forEach(card => card.hidden = category !== 'all' && card.dataset.category !== category);
-  const selected = projects.filter(card => !card.hidden);
-  document.querySelector('#results').textContent = selected.length === 1 ?
-    'Projet affiché : ' + selected[0].querySelector('h3').textContent : 'Les trois projets sont affichés.';
-  markSection();
-}));
+  // Labels and visible copy share the same HTML, including when scripting is unavailable.
+  const labels = all('[data-fr-label]').map(el => [el, el.getAttribute('aria-label')]);
+  const texts = all('[data-fr]').map(el => [el,el.textContent]);
+  const langs = all('[data-lang]');
+  function locale(lang) {
+    root.lang = lang;
+    document.title = inFrench() ? 'Akram Mizou | Data Engineering & Analyse de données' : 'Akram Mizou | Data Engineering & Data Analytics';
+    texts.forEach(([el, original]) => { el.textContent = inFrench() ? el.dataset.fr : original; });
+    labels.forEach(([el, original]) => el.setAttribute('aria-label',inFrench() ? el.dataset.frLabel : original));
+    langs.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === lang)));
+    $('#results').textContent = '';
+    $('#copied').textContent = '';
+    setMenu(false);
+    document.dispatchEvent(new Event('languagechange'));
+    highlight();
+  }
+  $('.lang').hidden = false;
+  langs.forEach(btn => btn.addEventListener('click', () => {
+    locale(btn.dataset.lang);
+    try { localStorage.setItem('akram-lang',root.lang); } catch {}
+  }));
+  let language;
+  try { language = localStorage.getItem('akram-lang'); } catch {}
+  locale(language === 'fr' ? 'fr' : 'en');
 
-const copyButton = document.querySelector('.copy');
-const address = document.querySelector('.address a');
-const statusText = document.querySelector('#copied');
-let copyTimer;
-copyButton.addEventListener('click', async () => {
-  clearTimeout(copyTimer);
-  const selectEmail = () => {
+  const copy = $('.copy'), address = $('.address a'), feedback = $('#copied');
+  let timer;
+  function selectAddress() {
     const range = document.createRange();
     range.selectNodeContents(address);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  };
-  try {
-    try { await navigator.clipboard.writeText(address.textContent.trim()); }
-    catch {
-      selectEmail();
-      if (!document.execCommand('copy')) throw new Error('manual');
-      getSelection().removeAllRanges();
-    }
-    copyButton.classList.add('ok');
-    statusText.textContent = 'Adresse copiée';
-  } catch {
-    selectEmail();
-    statusText.textContent = 'Adresse sélectionnée, utilisez Copier.';
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
   }
-  copyTimer=setTimeout(() => {
-    copyButton.classList.remove('ok');
-    statusText.textContent = '';
-  },2400);
-});
+  copy.hidden = false;
+  copy.addEventListener('click',async () => {
+    clearTimeout(timer);
+    try {
+      try { await navigator.clipboard.writeText(address.textContent.trim()); }
+      catch {
+        selectAddress();
+        if (!document.execCommand('copy')) throw new Error('manual');
+        getSelection().removeAllRanges();
+      }
+      copy.classList.add('ok');
+      feedback.textContent = inFrench() ? 'Adresse copiée' : 'Email copied';
+    } catch {
+      selectAddress();
+      feedback.textContent = inFrench() ? 'Adresse sélectionnée, utilisez Copier.' : 'Address selected. Use Copy.';
+    }
+    timer = setTimeout(() => {
+      copy.classList.remove('ok');
+      feedback.textContent = '';
+    },2500);
+  });
+})();

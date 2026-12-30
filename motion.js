@@ -240,8 +240,7 @@
     paintModel(clock);
   }
   function label(){
-    const fr=root.lang==='fr';
-    const text=paused ? (fr?'Reprendre les animations':'Resume motion') : (fr?'Suspendre les animations':'Pause motion');
+    const text=paused ? 'Reprendre les animations' : 'Suspendre les animations';
     control.setAttribute('aria-label',text);
     control.title=text;
   }
@@ -260,7 +259,6 @@
     try {localStorage.setItem('akram-motion',paused?'paused':'active')} catch {}
     preferences();
   });
-  document.addEventListener('languagechange',()=>{label();select(choice,true)});
   pref.addEventListener('change',preferences);
   document.addEventListener('visibilitychange',schedule);
   new MutationObserver(schedule).observe(dialog,{attributes:true,attributeFilter:['open']});

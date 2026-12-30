@@ -25,11 +25,11 @@
  .cards.single{grid-template-columns:1fr}
  .single .project{display:grid;grid-template-columns:46% 1fr;overflow:hidden}
  .single .cover{position:relative;border:0;border-radius:0}
- .single .cover img{position:absolute;width:100%;height:100%}
+ .single .cover img{position:absolute;width:100%;height:100%;object-fit:contain}
  .single .card-body{padding:clamp(30px,3vw,46px)}
 }
 @media (hover:hover){
  .project:hover{border-color:var(--glow);box-shadow:0 14px 50px -29px var(--glow)}
- .project:hover .cover img{transform:scale(1.045)}
+ .project:hover .cover img{transform:scale(1.018)}
  .project:hover button .ico,.cert:hover .outlink .ico,.contact-link:hover .ico{transform:translate(2px,-2px)}
 }

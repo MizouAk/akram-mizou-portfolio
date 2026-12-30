@@ -8,12 +8,11 @@
   const indicator = $('.indicator');
   const navLinks = all('nav a');
   const sections = navLinks.map(link => $(link.hash));
-  const inFrench = () => root.lang === 'fr';
 
   function setMenu(open) {
     nav.classList.toggle('shown', open);
     menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', inFrench() ? open ? 'Fermer le menu' : 'Ouvrir le menu' : open ? 'Close menu' : 'Open menu');
+    menu.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
   }
   function highlight() {
     const threshold = Math.min(230, window.innerHeight * .32);
@@ -78,35 +77,12 @@
     $('.cards').classList.toggle('single',key !== 'all');
     const single = cards.find(card => !card.hidden);
     $('#results').textContent = key === 'all'
-      ? (inFrench() ? 'Les trois projets sont affichés.' : 'Showing all three projects.')
-      : (inFrench() ? 'Projet affiché · ' : 'Showing ') + single.querySelector('h3').textContent;
+      ? ('Les trois projets sont affichés.')
+      : ('Projet affiché · ') + single.querySelector('h3').textContent;
     highlight();
   }));
 
-  // Labels and visible copy share the same HTML, including when scripting is unavailable.
-  const labels = all('[data-fr-label]').map(el => [el, el.getAttribute('aria-label')]);
-  const texts = all('[data-fr]').map(el => [el,el.textContent]);
-  const langs = all('[data-lang]');
-  function locale(lang) {
-    root.lang = lang;
-    document.title = inFrench() ? 'Akram Mizou | Data Engineering & Analyse de données' : 'Akram Mizou | Data Engineering & Data Analytics';
-    texts.forEach(([el, original]) => { el.textContent = inFrench() ? el.dataset.fr : original; });
-    labels.forEach(([el, original]) => el.setAttribute('aria-label',inFrench() ? el.dataset.frLabel : original));
-    langs.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === lang)));
-    $('#results').textContent = '';
-    $('#copied').textContent = '';
-    setMenu(false);
-    document.dispatchEvent(new Event('languagechange'));
-    highlight();
-  }
-  $('.lang').hidden = false;
-  langs.forEach(btn => btn.addEventListener('click', () => {
-    locale(btn.dataset.lang);
-    try { localStorage.setItem('akram-lang',root.lang); } catch {}
-  }));
-  let language;
-  try { language = localStorage.getItem('akram-lang'); } catch {}
-  locale(language === 'fr' ? 'fr' : 'en');
+  highlight();
 
   const copy = $('.copy'), address = $('.address a'), feedback = $('#copied');
   let timer;
@@ -128,10 +104,10 @@
         getSelection().removeAllRanges();
       }
       copy.classList.add('ok');
-      feedback.textContent = inFrench() ? 'Adresse copiée' : 'Email copied';
+      feedback.textContent = 'Adresse copiée';
     } catch {
       selectAddress();
-      feedback.textContent = inFrench() ? 'Adresse sélectionnée, utilisez Copier.' : 'Address selected. Use Copy.';
+      feedback.textContent = 'Adresse sélectionnée, utilisez Copier.';
     }
     timer = setTimeout(() => {
       copy.classList.remove('ok');

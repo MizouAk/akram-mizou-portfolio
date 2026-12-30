@@ -19,131 +19,120 @@
 
   const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${shapes[key]}</svg>`;
 
-  // Resolve strings at open time so a language switch also applies to later visits.
-  const t = (english, french) => document.documentElement.lang === 'fr' ? french : english;
   const stageList = () => [
-    ['Wiki', 'table', t('Identify the source table', 'Repérer le tableau source'),
-      t('I located the table on the Wikipedia page and identified which HTML elements contained the headers and data cells.',
-        'J’ai repéré le tableau sur la page Wikipédia et identifié les éléments HTML contenant les en-têtes et les cellules de données.')],
-    ['Python', 'code', t('Extract the cells', 'Extraire les cellules'),
-      t('I used Beautiful Soup to read the HTML in Python. The script extracts each row and its cell values instead of relying on manual entry.',
-        'Avec Python et Beautiful Soup, j’ai automatisé la lecture du HTML. Le script extrait les valeurs des cellules ligne par ligne, sans saisie manuelle.')],
-    ['pandas', 'transform', t('Structure the rows', 'Structurer les lignes'),
-      t('I put the extracted rows into a pandas DataFrame to work with individual columns before loading the table into Snowflake.',
-        'J’ai regroupé les lignes extraites dans un DataFrame pandas pour travailler colonne par colonne avant le chargement dans Snowflake.')],
-    ['SQL', 'database', t('Aggregate in Snowflake', 'Agréger dans Snowflake'),
-      t('I loaded the table into Snowflake and wrote SQL queries to group the records and calculate the aggregates for the dashboard.',
-        'J’ai chargé la table dans Snowflake et écrit des requêtes SQL pour regrouper les lignes et calculer les agrégats du tableau de bord.')],
-    ['Power BI', 'chart', t('Build the dashboard', 'Créer le tableau de bord'),
-      t('I built charts in Power BI from the SQL query results. The dashboard presents the values aggregated in Snowflake.',
-        'J’ai construit les graphiques de Power BI à partir des résultats des requêtes SQL. Le tableau de bord présente les valeurs agrégées dans Snowflake.')]
+    ['Wikipédia', 'table', 'Repérer les tableaux HTML',
+      'Pour repérer les tableaux, je recherche les balises « table » dans le HTML. Le prototype sur GitHub montre cette étape sur une page Wikipédia archivée consacrée aux grandes banques.'],
+    ['Python', 'code', 'Extraire les cellules',
+      'Pour le projet, j’ai utilisé Beautiful Soup pour parcourir les lignes du tableau et récupérer le contenu des cellules en Python.'],
+    ['pandas', 'transform', 'Structurer les lignes',
+      'J’ai regroupé les lignes extraites dans un DataFrame pandas pour travailler colonne par colonne avant le chargement dans Snowflake.'],
+    ['SQL', 'database', 'Agréger dans Snowflake',
+      'J’ai chargé la table dans Snowflake et écrit des requêtes SQL pour regrouper les lignes et calculer les agrégats du tableau de bord.'],
+    ['Power BI', 'chart', 'Créer le tableau de bord',
+      'J’ai construit les graphiques de Power BI à partir des résultats des requêtes SQL. Le tableau de bord présente les valeurs agrégées dans Snowflake.']
   ];
 
   // SnowGames demo catalog, April 2026. PC components only, units then SKUs.
   const inventory = () => [
-    [t('Storage', 'Stockage'), 125, 7], [t('Memory', 'Mémoire vive'), 80, 4],
-    [t('Processors', 'Processeurs'), 64, 6], [t('Graphics cards', 'Cartes graphiques'), 59, 8],
-    [t('Motherboards', 'Cartes mères'), 30, 3], [t('Power supplies', 'Alimentations'), 28, 3],
-    [t('Cases', 'Boîtiers'), 27, 3], [t('Cooling', 'Refroidissement'), 19, 2]
+    ['Stockage', 125, 7], ['Mémoire vive', 80, 4],
+    ['Processeurs', 64, 6], ['Cartes graphiques', 59, 8],
+    ['Cartes mères', 30, 3], ['Alimentations', 28, 3],
+    ['Boîtiers', 27, 3], ['Refroidissement', 19, 2]
   ];
 
   const projects = {
     etl: () => ({
-      category: t('Data engineering', 'Ingénierie des données'),
-      date: t('Sep 2026', 'Sept. 2026'),
-      title: t('Wikipedia to Power BI', 'De Wikipédia à Power BI'),
-      question: t('How can I turn a Wikipedia table into a dashboard without copying the data by hand?',
-        'Comment passer d’un tableau Wikipédia à un tableau de bord sans recopier les données à la main ?'),
-      approach: t('I automated the extraction with Python and Beautiful Soup, prepared the rows in pandas and wrote SQL queries in Snowflake.',
-        'J’ai automatisé l’extraction avec Python et Beautiful Soup, préparé les données avec pandas et écrit les requêtes SQL dans Snowflake.'),
-      result: t('I built a Power BI dashboard that visualizes the aggregates calculated in Snowflake.',
-        'J’ai créé un tableau de bord Power BI qui présente les agrégats calculés dans Snowflake.'),
+      repo: 'wikipedia-extraction-python',
+      proof: 'Prototype Python de collecte',
+      category: 'Ingénierie des données',
+      date: 'Sept. 2026',
+      title: 'De Wikipédia à Power BI',
+      question: 'Comment passer d’un tableau Wikipédia à un tableau de bord sans recopier les données à la main ?',
+      approach: 'J’ai automatisé l’extraction avec Python et Beautiful Soup, préparé les données avec pandas et écrit les requêtes SQL dans Snowflake.',
+      result: 'Le tableau de bord Power BI présente les agrégats SQL calculés dans Snowflake.',
       stages: stageList()
     }),
     nhanes: () => ({
-      category: t('Statistical analysis', 'Analyse statistique'),
-      date: t('Dec 2026', 'Déc. 2026'),
-      title: t('Blood pressure in NHANES', 'La pression artérielle dans NHANES'),
-      question: t('Which has a stronger association with systolic blood pressure, age or body mass index (BMI)?',
-        'La pression artérielle systolique est-elle plus liée à l’âge ou à l’indice de masse corporelle (IMC) ?'),
-      approach: t('I randomly sampled 400 of the 4,654 adults retained after cleaning. I compared correlations and three linear models using the 382 complete records.',
-        'J’ai tiré au sort 400 des 4 654 adultes retenus après nettoyage. Sur les 382 dossiers complets, j’ai comparé les corrélations et trois modèles linéaires.'),
+      repo: 'nhanes-analyse-r',
+      proof: 'Corrélations calculées sous R',
+      category: 'Analyse statistique',
+      date: 'Déc. 2026',
+      title: 'La pression artérielle dans NHANES',
+      question: 'La pression artérielle systolique est-elle plus liée à l’âge ou à l’indice de masse corporelle (IMC) ?',
+      approach: 'Après dédoublonnage de 10 000 lignes et sélection des adultes, j’ai tiré au sort 400 personnes parmi les 4 654 retenues. Sur les 382 dossiers complets, j’ai comparé les corrélations et trois modèles linéaires.',
       tools: ['R', 'dplyr', 'ggplot2'],
-      download: ['assets/NHANES_Portfolio_R.zip', t('R code and results', 'Code R et résultats'), 'ZIP'],
-      source: t('NHANES 2009–2012 · Unweighted sample', 'NHANES 2009–2012 · Échantillon non pondéré'),
+      download: ['assets/NHANES_Portfolio_R.zip', 'Code R et résultats', 'ZIP'],
+      source: 'NHANES 2009–2012 · Échantillon non pondéré',
       // Q8_2_Correlations.csv and Q8_5_Comparaison_modeles.csv, labels rounded for display.
       views: [
         {
-          label: t('Correlations', 'Corrélations'),
-          title: t('Correlation with systolic pressure', 'Corrélation avec la pression systolique'),
-          caption: t('Pearson correlation coefficient (r)', 'Coefficient de Pearson (r)'),
-          rows: [[t('Age', 'Âge'), 0.39883879, t('0.40', '0,40')], [t('BMI', 'IMC'), 0.09569389, t('0.10', '0,10')]],
+          label: 'Corrélations',
+          title: 'Corrélation avec la pression systolique',
+          caption: 'Coefficient de Pearson (r)',
+          rows: [['Âge', 0.39883879, '0,40'], ['IMC', 0.09569389, '0,10']],
           max: 0.5,
-          summary: t('In this sample, age correlated more strongly with systolic blood pressure than BMI did. The correlations alone cannot establish causation.',
-            'Dans cet échantillon, la pression systolique était plus fortement corrélée à l’âge qu’à l’IMC. Ces corrélations ne permettent pas d’établir un lien de causalité.')
+          summary: 'Dans cet échantillon, la pression systolique était plus fortement corrélée à l’âge qu’à l’IMC. Ces corrélations ne permettent pas d’établir un lien de causalité.'
         },
         {
-          label: t('Regressions', 'Régressions'),
-          title: t('Three linear models', 'Trois modèles linéaires'),
-          caption: t('Variance explained (adjusted R²)', 'Part de la variance expliquée (R² ajusté)'),
-          rows: [[t('Age', 'Âge'), 15.69, t('15.69%', '15,69 %')], [t('Age, BMI, sex', 'Âge, IMC et sexe'), 17.45, t('17.45%', '17,45 %')], [t('Full model', 'Modèle complet'), 17.55, t('17.55%', '17,55 %')]],
+          label: 'Régressions',
+          title: 'Trois modèles linéaires',
+          caption: 'Part de la variance expliquée (R² ajusté)',
+          rows: [['Âge', 15.69, '15,69 %'], ['Âge, IMC et sexe', 17.45, '17,45 %'], ['Modèle complet', 17.55, '17,55 %']],
           max: 20,
-          summary: t('I chose the model with age, BMI and sex. Adding cholesterol, pulse and sleep duration improved adjusted R² by only 0.10 percentage points.',
-            'J’ai retenu le modèle avec l’âge, l’IMC et le sexe. Ajouter le cholestérol, le pouls et la durée du sommeil n’améliorait le R² ajusté que de 0,10 point de pourcentage.')
+          summary: 'J’ai retenu le modèle avec l’âge, l’IMC et le sexe. Ajouter le cholestérol, le pouls et la durée du sommeil n’améliorait le R² ajusté que de 0,10 point de pourcentage.'
         }
       ]
     }),
     snow: () => ({
-      category: t('Full-stack capstone', 'PFE full-stack'),
-      date: t('Feb – Apr 2026', 'Fév. – avr. 2026'),
+      repo: 'snowgames-donnees',
+      proof: 'Commandes de mars 2026 · Extrait anonymisé',
+      category: 'Projet de fin d’études',
+      date: 'Fév. – avr. 2026',
       title: 'SnowGames',
-      question: t('How can a store track orders and answer customer questions about prices and stock?',
-        'Comment suivre les commandes d’une boutique et répondre aux questions sur les prix et les stocks ?'),
-      approach: t('I built an admin dashboard in React and Chart.js to track orders. My Laravel REST API manages inventory in MySQL and supplies prices and availability to a chatbot for 58 products.',
-        'J’ai créé un tableau de bord de suivi des commandes avec React et Chart.js. Mon API REST Laravel gère les stocks dans MySQL et fournit au chatbot les prix et la disponibilité de 58 produits.'),
-      download: ['assets/Akram_Mizou_SnowGames.pdf', t('Project brief', 'Fiche du projet'), 'PDF'],
-      source: t('Demo catalog · April 2026 export', 'Catalogue de démonstration · Avril 2026'),
+      question: 'Comment synchroniser le catalogue, contrôler les stocks et suivre les commandes d’une boutique en ligne ?',
+      approach: 'L’import CSV met à jour les prix et les stocks par identifiant. Une transaction SQL vérifie puis déduit les quantités à l’achat. L’annulation d’une commande en attente les rétablit.',
+      result: 'Les requêtes comptent les commandes par mois, calculent les montants hors annulations et classent les huit produits les plus commandés. React et Chart.js affichent ces résultats. L’API renseigne aussi le chatbot sur les prix et le stock des 58 références du catalogue de démonstration.',
+      download: ['assets/Akram_Mizou_SnowGames.pdf', 'Fiche du projet', 'PDF'],
+      source: 'Catalogue de démonstration · Avril 2026',
       views: [
         {
           label: 'Stock',
-          title: t('Units in stock by category', 'Unités en stock par famille'),
-          caption: t('PC components · 432 units', 'Composants PC · 432 unités'),
+          title: 'Unités en stock par famille',
+          caption: 'Composants PC · 432 unités',
           rows: inventory().map(([name, units]) => [name, units]),
           max: 125,
-          summary: t('Storage had the most units in stock, with 125 spread across seven products.',
-            'Le stockage représentait le plus grand volume disponible avec 125 unités réparties entre 7 références.')
+          summary: 'Le stockage représentait le plus grand volume disponible avec 125 unités réparties entre 7 références.'
         },
         {
-          label: t('Products', 'Références'),
-          title: t('Distinct products by category', 'Références par famille'),
-          caption: t('PC components · 36 products', 'Composants PC · 36 références'),
+          label: 'Références',
+          title: 'Références par famille',
+          caption: 'Composants PC · 36 références',
           rows: inventory().map(([name, , refs]) => [name, refs]).sort((a, b) => b[1] - a[1]),
           max: 8,
-          summary: t('Graphics cards offered the widest selection, with eight distinct products and 59 units in stock.',
-            'Les cartes graphiques offraient le choix le plus large, avec 8 références et 59 unités disponibles.')
+          summary: 'Les cartes graphiques offraient le choix le plus large, avec 8 références et 59 unités disponibles.'
         }
       ]
     })
   };
 
   function pipeline(stages) {
-    return `<div class="d-steps" role="group" aria-label="${t('Pipeline steps', 'Étapes du pipeline')}">
+    return `<div class="d-steps" role="group" aria-label="Étapes du pipeline">
       ${stages.map(([tool, shape, name], i) => `<button type="button" data-step="${i}" aria-label="${tool} · ${name}" aria-controls="detail-panel"><span>${icon(shape)}</span>${tool}</button>`).join('')}
     </div>
     <div id="detail-panel" aria-live="polite" aria-atomic="true"></div>
     <div class="d-controls">
-      <button type="button" data-prev>${icon('arrow')}${t('Previous', 'Précédent')}</button>
-      <button type="button" data-next>${t('Next', 'Suivant')}${icon('arrow')}</button>
+      <button type="button" data-prev>${icon('arrow')}Précédent</button>
+      <button type="button" data-next>Suivant${icon('arrow')}</button>
     </div>`;
   }
 
   function architecture() {
     const layers = [
-      ['browser', t('Frontend', 'Interface'), 'React'],
-      ['server', t('REST API', 'API REST'), 'Laravel'],
-      ['database', t('Database', 'Base SQL'), 'MySQL']
+      ['browser', 'Interface', 'React'],
+      ['server', 'API REST', 'Laravel'],
+      ['database', 'Base SQL', 'MySQL']
     ];
-    return `<ol class="d-stack" aria-label="${t('SnowGames architecture', 'Architecture de SnowGames')}">
+    return `<ol class="d-stack" aria-label="Architecture de SnowGames">
       ${layers.map(([shape, layer, tool]) => `<li>
         <span>${icon(shape)}</span><div><small>${layer}</small><strong>${tool}</strong></div>
       </li>`).join('')}
@@ -152,7 +141,7 @@
 
   function charts(project) {
     const [path, text, format] = project.download;
-    return `<div class="d-switch" role="group" aria-label="${t('Chart to display', 'Graphique à afficher')}">
+    return `<div class="d-switch" role="group" aria-label="Graphique à afficher">
       ${project.views.map((view, i) => `<button type="button" data-view="${i}" aria-controls="detail-panel">${view.label}</button>`).join('')}
     </div>
     <div id="detail-panel" aria-live="polite" aria-atomic="true"></div>
@@ -184,7 +173,7 @@
       const [, , title, description] = stages[index];
       dialog.querySelector('.d-steps').style.setProperty('--progress', index / (stages.length - 1));
       panel.innerHTML = `<div class="d-step-content">
-          <span class="d-label">${t('Step', 'Étape')} ${index + 1} / ${stages.length}</span>
+          <span class="d-label">Étape ${index + 1} / ${stages.length}</span>
           <h3>${title}</h3><p>${description}</p>
         </div>`;
       dialog.querySelector('[data-prev]').disabled = index === 0;
@@ -225,18 +214,26 @@
   }
 
   function story(project, key) {
+    const picture = document.querySelector('[data-category="' + key + '"] .cover img');
     const tools = project.tools?.map(tool => `<li>${tool}</li>`).join('');
     return `<div class="d-story">
       <h2 id="detail-title">${project.title}</h2>
       <p class="d-question">${project.question}</p>
-      <h3 class="d-label">${t('My approach', 'Ma démarche')}</h3>
+      <a class="d-source-link principal" href="https://github.com/MizouAk/${project.repo}" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub${icon('arrow')}</a>
+      <button type="button" class="d-proof" aria-haspopup="dialog" aria-label="Agrandir · ${project.proof}">
+        <img src="${picture.src}" alt="${picture.alt}" width="640" height="320">
+        <span>${project.proof}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+      </button>
+      ${key === 'etl' ? '<p class="d-note">Code disponible pour le prototype d’extraction uniquement.</p>' : ''}
+      ${key === 'nhanes' ? '<a class="d-source-link" href="https://github.com/MizouAk/nhanes-analyse-r/blob/main/figures/Q8_2_01_Matrice_correlations_Pearson.png" target="_blank" rel="noopener noreferrer">Matrice de Pearson d’origine' + icon('arrow') + '</a>' : ''}
+      <h3 class="d-label">Ma démarche</h3>
       <p>${project.approach}</p>
-      ${tools ? `<ul class="d-tools" aria-label="${t('Tools', 'Outils')}">${tools}</ul>` : ''}
+      ${tools ? `<ul class="d-tools" aria-label="Outils">${tools}</ul>` : ''}
       ${key === 'snow' ? architecture() + `
         <a class="d-source-link" href="https://github.com/MizouAk/pfe-e-commerce-chatbot/tree/backend-akram" target="_blank" rel="noopener noreferrer">
-          ${t('Laravel API on GitHub', 'API Laravel sur GitHub')}${icon('arrow')}
+          Branche Laravel du projet initial${icon('arrow')}
         </a>` : ''}
-      ${project.result ? `<h3 class="d-label">${t('Result', 'Résultat')}</h3><p>${project.result}</p>` : ''}
+      ${project.result ? `<h3 class="d-label">Résultat</h3><p>${project.result}</p>` : ''}
     </div>`;
   }
 
@@ -251,7 +248,7 @@
     dialog.dataset.case = projectKey;
     dialog.innerHTML = `<div class="d-header">
       <div><span class="d-label">${current.category}</span><span>${current.date}</span></div>
-      <button type="button" data-close aria-label="${t('Close project', 'Fermer la fiche')}" autofocus>${icon('close')}</button>
+      <button type="button" data-close aria-label="Fermer la fiche" autofocus>${icon('close')}</button>
     </div>
     <div class="d-body">
       ${story(current, projectKey)}
@@ -259,6 +256,7 @@
         ${current.views ? charts(current) : pipeline(current.stages)}
       </div>
     </div>`;
+    dialog.querySelector('.d-proof').addEventListener('click', openProof);
     const start = Number(button.dataset.pipelineStep || 0);
     show(current.stages?.[start] ? start : 0);
     oldOverflow = document.documentElement.style.overflow;
@@ -268,6 +266,25 @@
       dialog.querySelector('.d-explore').scrollIntoView({block: 'nearest', behavior: 'instant'});
     }
   });
+
+  const proof = document.getElementById('preuve');
+  function openProof() {
+    const img = dialog.querySelector('.d-proof img');
+    proof.querySelector('h2').textContent = current.proof;
+    const frame = proof.querySelector('.cadre-preuve');
+    frame.replaceChildren(img.cloneNode(true));
+    setZoom(false);
+    proof.showModal();
+    frame.scrollLeft = 0;
+  }
+  const zoom = proof.querySelector('[data-zoom]');
+  function setZoom(enlarged) {
+    proof.classList.toggle('zoom', enlarged);
+    zoom.textContent = enlarged ? 'Réduire' : 'Agrandir';
+  }
+  zoom.addEventListener('click', () => setZoom(!proof.classList.contains('zoom')));
+  proof.querySelector('[autofocus]').addEventListener('click', () => proof.close());
+  proof.addEventListener('click', e => { if (e.target === proof) proof.close(); });
 
   let backdrop = false;
   dialog.addEventListener('pointerdown', event => { backdrop = event.target === dialog; });

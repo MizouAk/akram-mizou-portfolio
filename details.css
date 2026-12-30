@@ -271,6 +271,33 @@
 #detail .d-source-link { margin-top: 20px; padding-inline: 0; min-height: 36px; color: var(--d-accent); }
 #detail .d-source-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 #detail .d-source-link svg { width: 17px; transform: rotate(-45deg); }
+#detail .principal{display:flex;justify-content:flex-start;min-height:42px;margin:6px 0 10px}
+#detail .d-proof{display:flex;flex-direction:column;overflow:hidden;gap:0;padding:0;width:100%;border:1px solid #34435d;border-radius:12px;background:#0c1424;cursor:zoom-in}
+#detail .d-proof img{display:block;width:100%;height:auto}
+#detail .d-proof span{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:12px;color:#c8d6e9;font-size:.78rem;font-weight:500;padding:10px 12px;line-height:1.42}
+#detail .d-proof svg{flex:none;color:var(--d-accent)}
+#detail .d-proof:hover{border-color:var(--d-accent)}
+#detail .d-note{font-size:.83rem;line-height:1.55;margin-top:12px;color:#acbdd4}
+#detail .d-credits,#detail .d-controls{margin-top:0}
+#detail .d-explore{min-width:0}
+@media(min-width:801px) and (min-height:620px){
+ #detail .d-explore{align-self:start;position:sticky;top:0;min-height:100%}
+ #detail[data-case=snow] .d-explore{position:static}
+}
+#preuve{width:min(1130px,96vw);max-width:none;max-height:94dvh;padding:0;border:1px solid #344664;background:var(--panel);color:var(--ink);border-radius:16px;margin:auto;overflow:auto}
+#preuve::backdrop{background:#02050ee6;backdrop-filter:blur(10px)}
+.barre-preuve{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:10px}
+.barre-preuve h2{font-size:clamp(.95rem,2.5vw,1.28rem);letter-spacing:-.02em}
+.barre-preuve button{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;font-size:.875rem;background:#1a2942}
+.barre-preuve button span{font-size:1.4rem;line-height:1.45}
+.cadre-preuve{overflow:auto}
+.cadre-preuve img{display:block;width:100%;height:auto}
+.zoom-preuve{display:none}
+@media(max-width:670px){
+  #preuve.zoom .cadre-preuve img{width:185%;max-width:none}
+  .barre-preuve{padding:10px 12px}
+  .zoom-preuve{display:block;width:100%;min-height:44px;color:var(--blue,#89bfff);font-weight:600}
+}
 /* Native dialog closing restores focus immediately. The browser animates its
    top-layer exit where discrete display transitions are supported. */
 @media (prefers-reduced-motion: no-preference) {

@@ -30,20 +30,20 @@ h2{font-size:clamp(2.12rem,3.35vw,3.125rem);letter-spacing:-.041em;font-weight:7
 h3{font-size:1.3rem;letter-spacing:-.035em;font-weight:710}
 .period{color:#4186ff}
 .top{position:sticky;z-index:30;top:0;background:#070b14e8;backdrop-filter:blur(20px);border-bottom:1px solid #a3c6ff1b}
-.bar,.head-actions,.lang,nav,.contact-link,.button,.actions,.socials,.socials a,.place,.outlink,.availability,.address,.cert-meta,footer .wrap,.timeline-grid h3{display:flex;align-items:center}
+.bar,.head-actions,nav,.contact-link,.button,.actions,.socials,.socials a,.place,.outlink,.availability,.address,.cert-meta,footer .wrap,.timeline-grid h3{display:flex;align-items:center}
 .bar{height:var(--head);justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .brand img{width:57px;height:auto}
-nav{position:relative;gap:clamp(24px,2.75vw,42px);margin-left:9%;height:100%}
+nav{position:relative;gap:clamp(24px,2.75vw,42px);margin-left:4%;height:100%}
 nav a{font-size:.95rem;letter-spacing:-.012em;font-weight:525;padding:.75rem 0;color:#b4bfd2}
 nav a[aria-current],nav a:hover{color:white}
 nav a[href="#contact"]{display:none}
 .indicator{position:absolute;bottom:calc(50% - 23px);height:2px;background:#528fff;border-radius:3px;box-shadow:0 0 12px #206fff95;left:0}
 .head-actions{gap:clamp(20px,2.1vw,32px)}
-.lang{font-size:.84rem;font-weight:650;color:#8291aa;gap:3px}
-.lang button{height:44px;min-width:26px;letter-spacing:.01em;color:#94a2bc}
-.lang span{color:#4e5a72;font-weight:400}
-.lang button:hover,.lang [aria-pressed="true"]{color:#fff}
+
+
+
+
 .contact-link,.button{justify-content:center;gap:11px;font-weight:630;font-size:.95rem;letter-spacing:-.01em;border:1px solid #384460;background:#1018299c;padding:0 22px;height:53px;border-radius:11px;white-space:nowrap}
 .contact-link{font-size:.91rem;border-radius:10px;height:42px;gap:13px;padding:0 19px;color:#e8f0ff;border-color:#406091;background:linear-gradient(110deg,#16294187,#0c1427)}
 .contact-link .ico{width:17px;color:#8cbaff}

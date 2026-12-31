@@ -19,6 +19,134 @@
 
   const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${shapes[key]}</svg>`;
 
+const botUrl = 'https://github.com/MizouAk/snowgames-donnees/blob/main/chatbot/app.py';
+  // Each entry pairs the implementation with its purpose. Optional integrations
+  // are identified separately from the publicly available version.
+  const technology = {
+    snow: {
+      title: 'SnowGames',
+      intro: 'J’ai relié la boutique React, le tableau de bord et le chatbot Python à la même API Laravel pour qu’ils utilisent le même catalogue.',
+      link: ['Voir le code du chatbot', botUrl],
+      groups: [
+        ['code', 'Chatbot multilingue', 'Python · Flask · Flask-CORS · Gunicorn · Requests',
+          'Le chatbot détecte le français, l’arabe ou l’anglais. Il récupère les prix et les stocks depuis l’API Laravel et peut répondre à partir du catalogue local.'],
+        ['database', 'Cache et recherche de réponses', 'Redis · RapidFuzz · Google Gemini',
+          'Le chatbot vérifie le cache de l’utilisateur, puis recherche une question similaire avec RapidFuzz. Si le catalogue ne suffit pas, le service peut interroger Gemini dans la limite des quotas gérés par Redis.'],
+        ['server', 'Catalogue et API REST', 'PHP 8.2 · Laravel 12 · Eloquent · MySQL · Artisan',
+          'Une commande Artisan importe un fichier CSV et met à jour les prix et les quantités par identifiant. Le catalogue de démonstration contient 58 références réparties en 19 catégories.'],
+        ['transform', 'Commandes et stocks', 'SQL · Transactions · Verrouillage de lignes',
+          'Je verrouille les lignes concernées avant de vérifier les quantités et de déduire le stock. L’annulation d’une commande en attente restitue les unités. Les montants sont calculés en centimes.'],
+        ['chart', 'Tableau de bord des ventes', 'SQL · Chart.js · react-chartjs-2',
+          'Les requêtes comptent les commandes par mois, excluent les annulations du montant des ventes et classent les huit produits les plus commandés en quantité.'],
+        ['browser', 'Boutique en trois langues', 'React 19 · JavaScript · React Router · Context API · Fetch · i18next',
+          'J’ai relié le catalogue, le panier et les commandes à l’API. Les clients peuvent parcourir la boutique en français, en arabe ou en anglais.'],
+        ['browser', 'Configurateur PC', 'HTML · CSS · Material UI · Emotion · Bootstrap · Framer Motion',
+          'Le configurateur vérifie le socket du processeur, le type de mémoire et la puissance de l’alimentation. Une galerie animée permet de revoir les composants choisis.'],
+        ['download', 'Achat et reçu PDF', 'jsPDF · html2canvas',
+          'La boutique propose le paiement à la livraison et un parcours de paiement en ligne simulé. Le client peut télécharger son reçu au format PDF.'],
+        ['server', 'Suivi des commandes', 'Laravel Echo · Pusher JS · WebSocket · Brevo',
+          'Les événements de la boutique signalent les changements de statut et les offres. Brevo prend en charge les courriels transactionnels quand le service est configuré.'],
+        ['code', 'Comptes et accès au chatbot', 'Sanctum · Socialite · Google OAuth · JWT · PyJWT · firebase/php-jwt',
+          'Laravel gère l’authentification et la connexion avec Google. Le service Flask vérifie le jeton signé par Laravel avant de traiter une question.'],
+        ['code', 'Développement et tests', 'Composer · npm · PHPUnit',
+          'Les tests PHP couvrent notamment le calcul des prix et la mise à jour programmée des statuts de commande.'],
+        ['server', 'Configuration du serveur', 'Railway · Nixpacks · Caddy · Gunicorn',
+          'Les fichiers de configuration décrivent la construction de la boutique et le lancement des services PHP et Python.']
+      ]
+    },
+    glpi: {
+      title: 'GLPI · Suivi des tickets',
+      intro: 'À la Préfecture d’Agadir Ida-Outanane, j’ai relié l’application mobile aux tickets GLPI. Le dépôt public montre la première version. Les détails techniques ci-dessous incluent les évolutions de ma version de travail.',
+      link: ['Voir la première version sur GitHub', 'https://github.com/MizouAk/GLPI_Notifications/tree/push-fixes'],
+      groups: [
+        ['browser', 'Application mobile', 'Flutter · Dart · Material · Riverpod · GoRouter · HTTP · SharedPreferences',
+          'J’ai développé les écrans de création, d’affectation et de suivi des tickets. Riverpod gère l’état des écrans et GoRouter la navigation entre le catalogue de services, les demandes et les commentaires.'],
+        ['transform', 'Synchronisation hors ligne', 'SQLite · sqlite3 · connectivity_plus',
+          'SQLite conserve les actions en attente. Au retour du réseau, la file réessaie les opérations dans l’ordre de leurs dépendances. Le serveur renvoie les changements par date et identifiant.'],
+        ['server', 'API de gestion des tickets', 'Java 21 · Spring Boot 3.4 · Spring Web · Jackson · Bean Validation · OpenAPI · Swagger UI',
+          'Les routes REST traitent les demandes, leur priorité et les commentaires. L’API contrôle les champs reçus et filtre les tickets selon le rôle de la personne connectée.'],
+        ['database', 'Accès aux données GLPI', 'SQL · MySQL · MariaDB · JDBC · JdbcTemplate · Spring Data JPA · Flyway',
+          'Une jointure entre glpi_tickets, glpi_tickets_users et glpi_users retrouve le technicien affecté. Flyway versionne les modifications du schéma de l’application.'],
+        ['transform', 'Traitement des événements', 'RabbitMQ · Spring AMQP · CQRS · Outbox',
+          'Le serveur sépare les lectures des écritures et conserve les notifications à envoyer. La file relance les envois en échec et isole les messages qui restent bloqués.'],
+        ['server', 'Notifications et alertes', 'Firebase Cloud Messaging (FCM) · Firebase Admin · flutter_local_notifications · WebSocket · STOMP · SMTP',
+          'Le serveur diffuse les changements de statut par WebSocket et STOMP. Il peut aussi envoyer une notification mobile ou un courriel. Les règles tiennent compte des préférences et des plages de silence.'],
+        ['database', 'Cache et sessions', 'Spring Cache · Caffeine · Redis · Resilience4j',
+          'Le cache peut être local avec Caffeine ou partagé avec Redis. Redis sert aussi à limiter la fréquence des requêtes et à révoquer des sessions. Resilience4j permet de basculer vers une limite locale si Redis devient indisponible.'],
+        ['code', 'Sécurité et accès mobile', 'Spring Security · JWT · JJWT · TOTP · flutter_secure_storage · local_auth · screen_protector',
+          'Le serveur contrôle les rôles et prévoit une vérification en deux étapes. L’application protège les jetons sur le téléphone et propose le déverrouillage biométrique.'],
+        ['chart', 'Suivi du serveur', 'Spring Boot Actuator · Micrometer · Prometheus · Grafana · OpenTelemetry · Logback',
+          'Les métriques exposent l’activité de l’API. Le projet inclut des tableaux de bord Grafana et une configuration facultative d’export des traces via OTLP.'],
+        ['chart', 'Diagnostic mobile en option', 'Sentry · Firebase Crashlytics · PostHog',
+          'La version de travail prévoit le suivi des erreurs et des incidents sur mobile. La collecte des événements d’usage dépend de la configuration et du consentement.'],
+        ['code', 'Tests et couverture', 'JUnit 5 · Mockito · Testcontainers · JaCoCo · flutter_test · k6',
+          'Le projet réunit des tests Java et Flutter, des tests d’intégration avec Redis et des scénarios de charge pour l’API.'],
+        ['server', 'Environnement et intégration continue', 'Maven · Docker Compose · GitHub Actions · CycloneDX',
+          'Docker Compose réunit MariaDB, Redis et RabbitMQ. Les tâches automatisées prévoient les tests et la construction de l’APK Android. CycloneDX inventorie les dépendances.'],
+        ['database', 'Gestion de plusieurs organisations', 'Spring Security · Contexte par organisation',
+          'Dans la version étendue, chaque requête est associée à une organisation. Le serveur utilise ce contexte pour délimiter les accès aux données.'],
+        ['browser', 'Abonnements en option', 'Stripe Checkout · Billing Portal · Webhooks',
+          'Une extension distincte du suivi des tickets prévoit la souscription à un abonnement, son suivi et la réception des événements Stripe. Elle nécessite une configuration spécifique.']
+      ]
+    },
+    etl: {
+      title: 'Pipeline bancaire',
+      intro: 'Le projet initial utilisait Snowflake et Power BI. J’ai reconstruit la chaîne de traitement avec SQLite pour permettre de reproduire les calculs en local.',
+      groups: [
+        ['table', 'Extraction des tableaux', 'Python · Requests · Beautiful Soup · html.parser',
+          'Je repère les deux tableaux par leurs en-têtes et lis le pays dans le texte alternatif des drapeaux. Je traite aussi les cellules qui couvrent plusieurs rangs.'],
+        ['transform', 'Contrôle des données', 'pandas · Python Decimal · CSV',
+          'Je convertis les montants en millions de dollars entiers et je contrôle les doublons et les valeurs manquantes. Je vérifie les effectifs des 24 pays à partir du second tableau.'],
+        ['database', 'Calcul des parts par pays', 'SQL · SQLite · Snowflake',
+          'Je regroupe les 100 banques par pays et calcule leur part des actifs. Le dépôt contient le traitement SQLite et un script de chargement pour Snowflake.'],
+        ['chart', 'Visualisation', 'Power BI · DAX',
+          'Le graphique de la fiche reprend les résultats SQL. Le dépôt fournit le CSV, les mesures DAX et un guide pour recréer le rapport Power BI.']
+      ]
+    },
+    nhanes: {
+      title: 'Étude NHANES',
+      intro: 'J’ai étudié les liens entre l’âge, l’indice de masse corporelle et la pression artérielle systolique sur un échantillon non pondéré.',
+      groups: [
+        ['table', 'Préparation de l’échantillon', 'R · NHANES · dplyr',
+          'Après dédoublonnage et filtrage des 10 000 lignes, j’ai tiré au sort 400 personnes parmi les 4 654 adultes retenus. Les analyses portent sur 382 dossiers complets.'],
+        ['chart', 'Exploration statistique', 'R · moments · ggplot2',
+          'J’ai examiné la distribution des variables et leur dispersion avant de comparer leurs relations avec la pression systolique.'],
+        ['transform', 'Corrélations', 'R · corrplot · Coefficient de Pearson',
+          'Dans cet échantillon, la pression systolique est davantage corrélée à l’âge (r = 0,40) qu’à l’IMC (r = 0,10).'],
+        ['code', 'Comparaison des modèles', 'R · Régression linéaire · R² ajusté',
+          'J’ai comparé trois régressions. Le modèle avec l’âge, l’IMC et le sexe atteint un R² ajusté de 17,45 %, à 0,10 point du modèle complet.']
+      ]
+    }
+  };
+
+  function technicalDetails(project, key) {
+    const { title, intro, link, groups } = technology[key];
+    const [label, url] = link || ['Voir le code sur GitHub', 'https://github.com/MizouAk/' + project.repo];
+    return `<section class="d-tech" id="project-tech" aria-labelledby="tech-title" tabindex="0" hidden>
+      <div class="d-tech-head">
+        <h2 id="tech-title">${title}<span class="sr-only"> · Technologies</span></h2>
+        <a class="d-source-link" href="${url}" target="_blank" rel="noopener noreferrer">${label}${icon('arrow')}</a>
+      </div>
+      <p class="tech-intro">${intro}</p>
+      <div class="tech-grid">
+        ${groups.map(([shape, name, stack, description]) => `<section class="tech-part">
+          <h3>${icon(shape)}${name}</h3>
+          <p class="tech-names">${stack}</p>
+          <p>${description}</p>
+        </section>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  function selectPane(tech) {
+    dialog.querySelector('.d-body').hidden = tech;
+    dialog.querySelector('.d-tech').hidden = !tech;
+    dialog.setAttribute('aria-labelledby', tech ? 'tech-title' : 'detail-title');
+    for (const button of dialog.querySelectorAll('[data-pane]')) {
+      button.setAttribute('aria-pressed', String(tech === (button.dataset.pane === 'tech')));
+    }
+  }
+
   const stageList = () => [
     ['Wikipédia', 'table', 'Comparer deux tableaux',
       'La reconstruction utilise les actifs des 100 premières banques en avril 2026 et un second tableau qui donne leur répartition par pays. Le script d’origine repérait les tableaux HTML de la page.'],
@@ -36,8 +164,8 @@
     ['Ticket', 'browser', 'Signaler un incident', 'Dans Flutter, le formulaire associe un titre et une description au ticket. L’utilisateur peut préciser la catégorie et le matériel concerné.'],
     ['API', 'server', 'Traiter la demande', 'L’API Spring Boot traite la création, la consultation et les commentaires. Elle limite les tickets accessibles selon le rôle et le compte connecté.'],
     ['SQL', 'database', 'Retrouver le technicien', 'La requête relie glpi_tickets à glpi_tickets_users puis à glpi_users pour retrouver la personne affectée. Le statut et le technicien sont renvoyés à l’application.'],
-    ['Hors ligne', 'transform', 'Reprendre après une coupure', 'Une file locale conserve les opérations en attente. Au retour du réseau, le mécanisme de synchronisation gère les tentatives et les dépendances entre opérations.'],
-    ['Suivi', 'table', 'Récupérer les changements', 'Le service de synchronisation utilise la date de modification et l’identifiant du ticket pour parcourir les changements par lots, même si plusieurs tickets partagent le même horodatage.']
+    ['Hors ligne', 'transform', 'Reprendre après une coupure', 'Sur mobile, SQLite conserve les opérations en attente. Le module connectivity_plus signale le retour du réseau. Au retour du réseau, le mécanisme de synchronisation gère les tentatives et les dépendances entre opérations.'],
+    ['Suivi', 'table', 'Récupérer les changements', 'La synchronisation récupère les changements par date et identifiant. Ce double repère permet de traiter plusieurs tickets modifiés au même instant sans perdre de mise à jour entre deux lots.']
   ];
 
   // SnowGames demo catalog, April 2026. PC components only, units then SKUs.
@@ -98,9 +226,9 @@
       date: 'Avr. – juin 2026',
       title: 'GLPI · Suivi des tickets',
       question: 'Comment suivre une demande d’assistance sur mobile, même après une coupure réseau ?',
-      approach: 'À la Préfecture d’Agadir Ida-Outanane, j’ai relié une application Flutter à une API Spring Boot. La version de travail comprend une file SQLite et une synchronisation des modifications par lots.',
-      tools: ['Flutter', 'Dart', 'Java', 'Spring Boot', 'SQL', 'SQLite'],
-      result: 'La fiche du ticket réunit son état, le technicien affecté et les échanges. Les utilisateurs peuvent créer une demande et consulter son évolution sur mobile.',
+      approach: 'À la Préfecture d’Agadir Ida-Outanane, j’ai relié Flutter à une API Java avec Spring Boot. Une jointure SQL entre trois tables GLPI récupère le statut du ticket et le technicien affecté.',
+      tools: ['Flutter', 'Dart', 'Java', 'Spring Boot', 'SQL', 'SQLite', 'Redis', 'RabbitMQ', 'Firebase'],
+      result: 'Un utilisateur peut créer un ticket, suivre son affectation et lire les échanges sur mobile. Dans ma version de travail, SQLite conserve les actions hors ligne et les synchronise à la reconnexion. RabbitMQ et Firebase prennent en charge les notifications mobiles.',
       stages: mobileStages
     }),
     snow: () => ({
@@ -109,9 +237,9 @@
       category: 'Projet de fin d’études · Full stack',
       date: 'Fév. – avr. 2026',
       title: 'SnowGames',
-      question: 'Comment synchroniser le catalogue, contrôler les stocks et suivre les commandes d’une boutique en ligne ?',
-      approach: 'L’import CSV met à jour les prix et les stocks par identifiant. Une transaction SQL vérifie puis déduit les quantités à l’achat. L’annulation d’une commande en attente les rétablit.',
-      result: 'Les requêtes comptent les commandes par mois, calculent les montants hors annulations et classent les huit produits les plus commandés. React et Chart.js affichent ces résultats. L’API renseigne aussi le chatbot sur les prix et le stock des 58 références du catalogue de démonstration.',
+      question: 'Comment donner aux clients, au chatbot et à l’équipe de vente les mêmes informations sur les prix et les stocks ?',
+      approach: 'J’ai relié la boutique React et le chatbot Python à la même API Laravel. Un import CSV actualise les prix et les stocks. Les transactions MySQL déduisent les quantités à l’achat et les rétablissent en cas d’annulation d’une commande en attente.',
+      result: 'Le tableau de bord Chart.js affiche les commandes par mois, les ventes hors annulations et les huit produits les plus commandés. Le chatbot renseigne les clients sur les prix et les stocks des 58 références du catalogue de démonstration.',
       download: ['assets/Akram_Mizou_SnowGames.pdf', 'Fiche du projet', 'PDF'],
       source: 'Catalogue de démonstration · Avril 2026',
       views: [
@@ -146,17 +274,39 @@
     </div>`;
   }
 
-  function architecture() {
-    const layers = [
-      ['browser', 'Interface', 'React'],
-      ['server', 'API REST', 'Laravel'],
-      ['database', 'Base SQL', 'MySQL']
-    ];
-    return `<ol class="d-stack" aria-label="Architecture de SnowGames">
-      ${layers.map(([shape, layer, tool]) => `<li>
-        <span>${icon(shape)}</span><div><small>${layer}</small><strong>${tool}</strong></div>
-      </li>`).join('')}
-    </ol>`;
+  const servicePaths = {
+    snow: {
+      title: 'Comment répond le chatbot ?',
+      intro: 'Le service Python reçoit la question avec Flask et détecte la langue utilisée, en français, en arabe ou en anglais.',
+      steps: [
+        ['Redis et RapidFuzz', 'Le chatbot cherche une réponse en cache pour cet utilisateur, puis compare sa question aux formulations déjà traitées.'],
+        ['Catalogue Laravel', 'Sans réponse en cache, il recherche les produits par mots-clés dans les données de prix et de stock fournies par l’API.'],
+        ['Gemini en option', 'Si la recherche locale échoue, le service peut interroger Gemini. Redis contrôle les quotas d’appels.']
+      ]
+    },
+    glpi: {
+      title: 'Du ticket à la notification',
+      intro: 'Dans ma version de travail, le serveur envoie les notifications après la mise à jour du ticket.',
+      steps: [
+        ['Spring Boot', 'Le serveur enregistre l’événement à transmettre et tient compte des préférences du destinataire.'],
+        ['RabbitMQ', 'Une file gère les envois. Si l’un d’eux échoue, le service le réessaie, puis isole le message en cas d’échecs répétés.'],
+        ['Firebase Cloud Messaging', 'Quand les notifications mobiles sont activées, Firebase relaie l’alerte vers l’application Flutter.']
+      ]
+    }
+  };
+
+  function servicePath(key) {
+    const path = servicePaths[key];
+    if (!path) return '';
+    return `<section class="d-path">
+      <h3>${path.title}</h3>
+      <p>${path.intro}</p>
+      <ol>${path.steps.map(([label, info], order) => `<li>
+        <span aria-hidden="true">0${order+1}</span>
+        <div><strong>${label}</strong><p>${info}</p></div>
+      </li>`).join('')}</ol>
+      ${key === 'snow' ? `<a class="d-source-link" href="${botUrl}" target="_blank" rel="noopener noreferrer">Voir le code du chatbot${icon('arrow')}</a>` : ''}
+    </section>`;
   }
 
   function charts(project) {
@@ -241,28 +391,29 @@
       <p class="d-question">${project.question}</p>
       <a class="d-source-link principal" href="https://github.com/MizouAk/${project.repo}" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub${icon('arrow')}</a>
       <button type="button" class="d-proof" aria-haspopup="dialog" aria-label="Agrandir · ${project.proof}">
-        <img src="${picture.src}" alt="${picture.alt}" width="640" height="320">
+        <img src="${picture.dataset.proofSrc}" alt="${picture.dataset.proofAlt}" width="640" height="320">
         <span>${project.proof}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
       </button>
       ${key === 'etl' ? '<p class="d-note">Reconstruction exécutée sur SQLite · <a href="https://en.wikipedia.org/w/index.php?title=List_of_largest_banks&amp;oldid=1391705966" rel="noopener noreferrer" target="_blank">Source Wikipédia ↗</a></p>' : ''}
       ${key === 'nhanes' ? '<a class="d-source-link" href="https://github.com/MizouAk/nhanes-analyse-r/blob/main/figures/Q8_2_01_Matrice_correlations_Pearson.png" target="_blank" rel="noopener noreferrer">Matrice de Pearson d’origine' + icon('arrow') + '</a>' : ''}
-      ${key === 'glpi' ? '<p class="d-note">Le dépôt public présente la première version. La synchronisation avancée est décrite à partir du code local du stage.</p>' : ''}
+      ${key === 'glpi' ? '<p class="d-note">Le dépôt public présente la première version. La fiche couvre aussi la synchronisation et les notifications de ma version de travail.</p>' : ''}
       <h3 class="d-label">Ma démarche</h3>
       <p>${project.approach}</p>
       ${tools ? `<ul class="d-tools" aria-label="Outils">${tools}</ul>` : ''}
-      ${key === 'snow' ? architecture() + `
+      ${key === 'snow' ? `
+        <h3 class="d-label">Du configurateur à la livraison</h3>
+        <p>Le configurateur vérifie le processeur, la mémoire et l’alimentation avant l’ajout au panier. Une galerie animée en React et CSS présente les composants. Le client peut choisir le paiement à la livraison ou simuler un paiement en ligne, suivre sa commande et télécharger son reçu PDF.</p>
         <a class="d-source-link" href="https://github.com/MizouAk/snowgames-donnees/blob/main/app/Services/CompatibilityService.php" target="_blank" rel="noopener noreferrer">
           Règles de compatibilité PC${icon('arrow')}
         </a>` : ''}
-      ${key === 'snow' ? '<h3 class="d-label">Du configurateur à la livraison</h3><p>Le configurateur vérifie la compatibilité du processeur, de la mémoire et de l’alimentation avant l’ajout au panier. React et Three.js affichent la configuration en 3D. La boutique propose le paiement à la livraison et une simulation de paiement en ligne, puis le suivi des statuts et un reçu PDF.</p>' : ''}
       ${project.result ? `<h3 class="d-label">Résultat</h3><p>${project.result}</p>` : ''}
     </div>`;
   }
 
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-project], [data-pipeline-step]');
+    const button = event.target.closest('[data-project], [data-pipeline-step], [data-tools]');
     if (!button || dialog.open) return;
-    const projectKey = button.dataset.project || 'etl';
+    const projectKey = button.dataset.project || button.dataset.tools || 'etl';
     if (!Object.hasOwn(projects, projectKey)) return;
     opener = button;
     current = projects[projectKey]();
@@ -270,14 +421,21 @@
     dialog.dataset.case = projectKey;
     dialog.innerHTML = `<div class="d-header">
       <div><span class="d-label">${current.category}</span><span>${current.date}</span></div>
+      <span class="d-nav" role="group" aria-label="Contenu de la fiche">
+        <button type="button" data-pane="main" aria-controls="project-main">Présentation</button>
+        <button type="button" data-pane="tech" aria-controls="project-tech">${icon('code')}Technologies</button>
+      </span>
       <button type="button" data-close aria-label="Fermer la fiche" autofocus>${icon('close')}</button>
     </div>
-    <div class="d-body">
+    <div class="d-body" id="project-main">
       ${story(current, projectKey)}
       <div class="d-explore">
         ${current.views ? charts(current) : pipeline(current.stages)}
+        ${servicePath(projectKey)}
       </div>
-    </div>`;
+    </div>
+    ${technicalDetails(current, projectKey)}`;
+    selectPane(button.hasAttribute('data-tools'));
     dialog.querySelector('.d-proof').addEventListener('click', openProof);
     const start = Number(button.dataset.pipelineStep || 0);
     show(current.stages?.[start] ? start : 0);
@@ -318,6 +476,7 @@
     const button = event.target.closest('button');
     if (!button) return;
     const data = button.dataset;
+    if ('pane' in data) selectPane(data.pane === 'tech');
     if ('step' in data || 'view' in data) show(Number(data.step ?? data.view));
     if ('next' in data || 'prev' in data) {
       show(index + ('next' in data ? 1 : -1));

@@ -34,67 +34,76 @@
   },{passive:true});
   stage.addEventListener('pointerleave',()=>target=0);
 
-  // Parameterize parallel paths across the back and front of the portrait.
-  function drawFlow(layer,t,front) {
-    const {w,h,ctx:c}=layer;
-    if (!w || !h) return;
+  // Contours generated in polar coordinates. The cursor changes their inclination.
+  function drawFlow(layer,t,front){
+    const {ctx:c,w,h}=layer;
+    if(!w||!h)return;
     c.clearRect(0,0,w,h);
-    const small = w < 705, tick = t * .32;
-    const rows = front ? 21 : 31, cols = Math.floor(w/(small?5.4:6.5));
-    const paint=c.createLinearGradient(0,0,w,0);
-    paint.addColorStop(0,'#3152ff00');
-    paint.addColorStop(.13,'#225bff44');
-    paint.addColorStop(.24,'#4687ff');
-    paint.addColorStop(.39,'#40c8ff');
-    paint.addColorStop(.53,front ? '#3d73ff' : '#2d71ff');
-    paint.addColorStop(.71,'#497cff');
-    paint.addColorStop(.82,'#4cdcff');
-    paint.addColorStop(1,'#6d5aff00');
-    c.fillStyle=paint;c.strokeStyle=paint;
-    if (!front) {
-      for(const [x,y,r,p] of stars) {
-        c.globalAlpha=(.5+.36*sin(tick*2+p))*Math.min(1,y*8,(1-y)*7);
-        c.beginPath();c.arc(x*w,(y+.006*sin(tick+p))*h,r*r*1.65+.42,0,TAU);c.fill();
+    const unit=Math.min(w*.69,h*1.09);
+    const cx=w*.538,cy=h*.51;
+    const angle=t*.19, small=w<680;
+    if(!front){
+      c.fillStyle='#e7ffd6';
+      for(const [u,v,r,p] of stars){
+        c.globalAlpha=(.23+.21*sin(angle*4+p))*Math.min(1,v*7,(1-v)*7);
+        c.fillRect(u*w,h*(v+.012*sin(p+angle)),Math.max(.6,r*1.4),Math.max(.6,r*1.4));
+      }
+      c.globalAlpha=1;
+      const gradient=c.createLinearGradient(.11*w,0,w,.45*h);
+      gradient.addColorStop(0,'#d3ff5344');
+      gradient.addColorStop(.31,'#c5ff56');
+      gradient.addColorStop(.62,'#ccff68');
+      gradient.addColorStop(1,'#bdff3366');
+      c.strokeStyle=gradient;
+      const N=small?48:77, K=small?185:280;
+      const ax=-.42+.08*sin(angle*.72)+.18*cursor, co=cos(ax), si=sin(ax);
+      for(let i=0;i<N;i++){
+        const f=i/(N-1),off=angle+f*1.28,rib=.6+.4*cos(7*f-.2);
+        c.beginPath();
+        for(let j=0;j<=K;j++){
+          const a=TAU*j/K,b=a+off*.38;
+          const r=.334+.19*f+.065*sin(3*a-1.5+off)+.024*cos(5*a+off*1.3)+.014*cos(7*a+f*3+angle);
+          const x=1.06*r*cos(a)+.024*sin(a*3+angle),y=.75*r*sin(a)+.083*sin(2*a+f*2+.3*sin(angle))+.034*cos(2*b+off);
+          const px=cx+unit*(x*co-y*si),py=cy+unit*(y*co+x*si);
+          if(!j)c.moveTo(px,py);else c.lineTo(px,py);
+        }
+        c.closePath();
+        c.lineWidth=(small ? .62 : .8);
+        c.globalAlpha=(.19+.52*rib)*(.28+.72*sin(f*PI)**.7);
+        c.stroke();
+        if(i%17===0){
+          c.globalAlpha=.95;
+          c.lineWidth=small ? .8 : 1.1;
+          c.setLineDash([unit*.095,unit*2.35]);c.lineDashOffset=unit*(t*.054+i*.23);
+          c.stroke();c.setLineDash([]);
+        }
+      }
+    }else{
+      const gradient=c.createLinearGradient(w*.09,0,.94*w,0);
+      gradient.addColorStop(0,'#c9ff5e00');
+      gradient.addColorStop(.2,'#c9ff5e');
+      gradient.addColorStop(.51,'#c9ff5e99');
+      gradient.addColorStop(.86,'#c9ff5ee6');
+      gradient.addColorStop(1,'#c9ff5e00');
+      c.fillStyle=gradient;
+      const K=small?85:174;
+      for(let i=0;i<21;i++){
+        const f=i/20, s=sin(f*PI);
+        c.globalAlpha=.42*s;
+        const d=small ? .88 : 1.26;
+        for(let j=0;j<K;++j){
+          const u=(j+((t*1.4)%1))/K;
+          const y=.738+.158*f+.088*sin(9*u-2.2+f*.75+cursor*.23)+.051*cos(16*u+f*1.7+angle)+.02*sin(32*u+angle);
+          c.fillRect(u*w,y*h,d,d);
+        }
       }
     }
-    c.globalCompositeOperation='lighter';
-    for(let i=0;i<rows;i++) {
-      const v=i/(rows-1), a=v-.5, cycle=tick+a*1.9;
-      const dots=new Path2D(), line=new Path2D();
-      const phase=(t*.28+.19*sin(i))%1;
-      const radius=(.64+v*.63)*(small ? .85 : 1);
-      const shift=.015*sin(cycle)+cursor*.036;
-      for(let j=-1;j<=cols+1;j++){
-        const u=(j+phase)/cols;
-        const x=u*w;
-        const y=h*(shift+(front
-          ? .792+.071*sin(10.2*u-3.8+.35*sin(cycle))+.034*cos(18*u+cycle*.33+v)+a*(.103+.071*cos(12*u+cycle*.32))
-          : .52+.135*sin(9.2*u-2.55+.25*cos(cycle))+.052*sin(18*u+cycle*.38+1.6*v)+a*(.21+.108*cos(11*u+.44*sin(cycle)))-.29*(u-.5)));
-        if (j===-1) line.moveTo(x,y); else line.lineTo(x,y);
-        const r=radius*(.84+.19*sin(j*.32+cycle+v*9));
-        dots.moveTo(x+r,y);dots.arc(x,y,r,0,TAU);
-      }
-      if(i%3===0 || i===rows-1) {
-        c.globalAlpha=(front ? .30 : .27)*(i%6===0?1:.46); c.lineWidth=.75; c.stroke(line);
-      }
-      c.globalAlpha=(front ? .35 : .51)*(.78+.37*sin(i*.91+tick));
-      c.fill(dots);
-      // Short highlights travel along a few paths, never across the face.
-      if(i===3 || i===rows-1 || i===12) {
-        c.setLineDash([16, 1250]);
-        c.lineDashOffset=-((t*38+i*83)%1266);
-        c.globalAlpha=.82; c.lineWidth=1.45;
-        c.stroke(line);
-        c.setLineDash([]);
-      }
-    }
-    c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    c.globalAlpha=1;
   }
-
   // Points are addressed consistently across each 3D surface to morph without cuts.
   const n=1680, pose=new Float32Array(n*3), startPose=pose.slice();
-  const colors=['#6ac3ff','#75a6ff','#b18bff','#6edaef','#61dfd3'];
-  const fades=['#346efe','#4268fd','#7747fc','#338bd9','#0caaa8'];
+  const colors=['#c5fa54','#b296ff','#b18bff','#6edaef','#61dfd3'];
+  const fades=['#6aba23','#6651d9','#7747fc','#338bd9','#0caaa8'];
   const frac=x=>x-Math.floor(x);
   function shape(mode) {
     const p=new Float32Array(n*3);
@@ -274,6 +283,32 @@
   visibility.observe(stage);visibility.observe(artwork);
   select(0,true);preferences();
 
+
+  const covers=$$('.cover');
+  let waiting=false;
+  function updateDepth(){
+    waiting=false;
+    if(!allowed||document.hidden||dialog.open)return;
+    const rate=innerWidth<=740 ? .035 : .092;
+    const dy=Math.max(0,Math.min(scrollY,innerHeight));
+    const boxes=covers.map(card=>card.getBoundingClientRect());
+    stage.style.setProperty('--photo-y',(dy*rate).toFixed(2)+'px');
+    stage.style.setProperty('--wave-y',(dy*rate*1.63).toFixed(2)+'px');
+    boxes.forEach((box,i)=>{
+      if(box.bottom<0||box.top>innerHeight||!box.height)return;
+      const progress=clamp((box.top+box.height/2-innerHeight/2)/(innerHeight+box.height),-.5,.5);
+      covers[i].style.setProperty('--offset',(progress*box.height*.125).toFixed(2)+'px');
+    });
+  }
+  function requestDepth(){
+    if(waiting||!allowed)return;
+    waiting=true;requestAnimationFrame(updateDepth);
+  }
+  window.addEventListener('scroll',requestDepth,{passive:true});
+  window.addEventListener('resize',requestDepth);
+  $('.section-head').addEventListener('click',requestDepth);
+  control.addEventListener('click',requestDepth);
+  requestDepth();
   // Start on intersection, never hide content while the page waits for JavaScript.
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries){

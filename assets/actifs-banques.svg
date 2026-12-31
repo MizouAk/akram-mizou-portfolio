@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 800 400" font-family="Arial, sans-serif">
+<title>Part des actifs du classement par pays</title>
+<defs><linearGradient id="b"><stop stop-color="#326dff"/><stop offset="1" stop-color="#72caff"/></linearGradient></defs>
+<rect fill="#0d172b" width="800" height="400"/>
+<text x="40" y="55" font-size="34" font-weight="bold" fill="#f4f7ff">Actifs bancaires par pays</text>
+<text x="40" y="92" font-size="22" fill="#c0d4ed">Part du total des 100 banques · Avril 2026</text>
+<g transform="translate(40 125)" font-size="23"><text y="21" fill="#eef4ff">Chine</text><rect x="170" width="420" height="23" rx="4" fill="#182d49"/><rect x="170" width="409.91999999999996" height="23" rx="4" fill="url(#b)"/><text x="720" text-anchor="end" fill="#b2d6ff" font-weight="bold" y="21">34,16 %</text></g>
+<g transform="translate(40 172)" font-size="23"><text y="21" fill="#eef4ff">États-Unis</text><rect x="170" width="420" height="23" rx="4" fill="#182d49"/><rect x="170" width="174.48" height="23" rx="4" fill="url(#b)"/><text x="720" text-anchor="end" fill="#b2d6ff" font-weight="bold" y="21">14,54 %</text></g>
+<g transform="translate(40 219)" font-size="23"><text y="21" fill="#eef4ff">France</text><rect x="170" width="420" height="23" rx="4" fill="#182d49"/><rect x="170" width="113.16" height="23" rx="4" fill="url(#b)"/><text x="720" text-anchor="end" fill="#b2d6ff" font-weight="bold" y="21">9,43 %</text></g>
+<g transform="translate(40 266)" font-size="23"><text y="21" fill="#eef4ff">Japon</text><rect x="170" width="420" height="23" rx="4" fill="#182d49"/><rect x="170" width="90.24" height="23" rx="4" fill="url(#b)"/><text x="720" text-anchor="end" fill="#b2d6ff" font-weight="bold" y="21">7,52 %</text></g>
+<g transform="translate(40 313)" font-size="23"><text y="21" fill="#eef4ff">Royaume-Uni</text><rect x="170" width="420" height="23" rx="4" fill="#182d49"/><rect x="170" width="83.03999999999999" height="23" rx="4" fill="url(#b)"/><text x="720" text-anchor="end" fill="#b2d6ff" font-weight="bold" y="21">6,92 %</text></g>
+<text x="40" y="378" font-size="18" fill="#a4bad7">Cinq premiers pays · Calcul SQL sur les données Wikipédia</text></svg>

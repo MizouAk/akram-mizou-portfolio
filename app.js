@@ -77,7 +77,7 @@
     $('.cards').classList.toggle('single',key !== 'all');
     const single = cards.find(card => !card.hidden);
     $('#results').textContent = key === 'all'
-      ? ('Les trois projets sont affichés.')
+      ? ('Les quatre projets sont affichés.')
       : ('Projet affiché · ') + single.querySelector('h3').textContent;
     highlight();
   }));

@@ -86,16 +86,17 @@
       <button data-filter="etl" aria-pressed="false"><span>Ingénierie</span></button>
       <button data-filter="nhanes" aria-pressed="false"><span>Analyse</span></button>
       <button data-filter="snow" aria-pressed="false"><span>Web</span></button>
+      <button data-filter="glpi" aria-pressed="false"><span>Mobile</span></button>
     </div>
   </div>
   <p class="sr-only" id="results" aria-live="polite"></p>
   <div class="cards">
    <article class="project" data-category="etl" data-reveal>
-    <div class="cover"><img src="assets/extraction-wikipedia.webp" alt="Extrait du prototype Python qui repère les tableaux HTML de Wikipédia avec Beautiful Soup." width="1280" height="640"></div>
+    <div class="cover"><img src="assets/actifs-banques.svg" alt="Part des actifs des 100 banques étudiées. La Chine arrive en tête avec 34,16 %, suivie des États-Unis avec 14,54 %." width="1200" height="600"></div>
     <div class="card-body">
      <p class="eyebrow">Ingénierie des données</p>
      <h3>De Wikipédia à Power BI</h3>
-     <p class="project-desc">J’ai automatisé la collecte de tableaux Wikipédia avec Python, puis agrégé les données en SQL dans Snowflake pour les visualiser dans Power BI.</p>
+     <p class="project-desc">Le pipeline reconstruit croise deux tableaux Wikipédia sur 100 banques dans 24 pays. Les 21 banques chinoises représentent 34,16 % des actifs du classement.</p>
      <ul class="tags"><li>Python</li><li>Snowflake</li><li>SQL</li><li>Power BI</li></ul>
      <button data-project="etl" aria-haspopup="dialog"><span>Explorer les étapes</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
     </div>
@@ -113,11 +114,21 @@
    <article class="project" data-category="snow" data-reveal>
     <div class="cover"><img src="assets/commandes-snowgames.webp" alt="Extrait anonymisé du tableau de bord SnowGames, avec montants, statuts et dates des commandes de mars 2026." width="1200" height="600"></div>
     <div class="card-body">
-     <p class="eyebrow">Données et développement web</p>
+     <p class="eyebrow">Développement full stack</p>
      <h3>SnowGames</h3>
-     <p class="project-desc">J’ai importé les prix et les stocks depuis un CSV, géré les mouvements de stock par transactions SQL et écrit les requêtes du tableau de bord des commandes.</p>
+     <p class="project-desc">Import CSV, transactions de stock et suivi des commandes en SQL. La boutique intègre aussi un configurateur PC en 3D et un chatbot relié au catalogue.</p>
      <ul class="tags"><li>MySQL</li><li>Laravel</li><li>React</li><li>Chart.js</li></ul>
      <button data-project="snow" aria-haspopup="dialog"><span>Découvrir SnowGames</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    </div>
+   </article>
+   <article class="project" data-category="glpi" data-reveal>
+    <div class="cover"><img src="assets/suivi-glpi.svg" alt="Schéma du parcours d’un ticket GLPI. Création sur mobile, affectation à un technicien et mise à jour du statut." width="1200" height="600"></div>
+    <div class="card-body">
+     <p class="eyebrow">Application mobile · Stage</p>
+     <h3>GLPI · Suivi des tickets</h3>
+     <p class="project-desc">J’ai relié Flutter à une API Spring Boot. Une requête SQL croise trois tables GLPI pour afficher le statut de chaque ticket et le technicien affecté.</p>
+     <ul class="tags"><li>Flutter</li><li>Spring Boot</li><li>SQL</li><li>SQLite</li></ul>
+     <button data-project="glpi" aria-haspopup="dialog"><span>Suivre un ticket</span><svg class="ico i-up-right" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
     </div>
    </article>
   </div>

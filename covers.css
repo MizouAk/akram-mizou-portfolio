@@ -33,3 +33,10 @@
  .project:hover .cover img{transform:scale(1.018)}
  .project:hover button .ico,.cert:hover .outlink .ico,.contact-link:hover .ico{transform:translate(2px,-2px)}
 }
+
+.project[data-category=glpi]{--tone:#a5bdff;--glow:#4b66bc}
+@media(min-width:961px){
+ .cards:not(.single) .project[data-category=glpi]{grid-column:1/-1;display:grid;grid-template-columns:40% 1fr}
+ .project[data-category=glpi] .cover{display:grid;align-items:center;background:#152444;border:0}
+}
+@media(max-width:520px){.filters button{padding-inline:1.3vw}}

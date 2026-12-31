@@ -341,3 +341,7 @@
   @keyframes detail-bar { from { transform: scaleX(var(--start-width,0)); } }
   @keyframes detail-sort { from { transform: translateY(var(--jump-y)); } }
 }
+
+#detail .d-note a{color:var(--d-accent);text-decoration:underline}
+#detail[data-case=glpi] .d-steps button{white-space:nowrap}
+@media(max-width:370px){#detail[data-case=glpi] .d-steps button{font-size:.62rem}}

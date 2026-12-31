@@ -20,16 +20,24 @@
   const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">${shapes[key]}</svg>`;
 
   const stageList = () => [
-    ['Wikipédia', 'table', 'Repérer les tableaux HTML',
-      'Pour repérer les tableaux, je recherche les balises « table » dans le HTML. Le prototype sur GitHub montre cette étape sur une page Wikipédia archivée consacrée aux grandes banques.'],
-    ['Python', 'code', 'Extraire les cellules',
-      'Pour le projet, j’ai utilisé Beautiful Soup pour parcourir les lignes du tableau et récupérer le contenu des cellules en Python.'],
-    ['pandas', 'transform', 'Structurer les lignes',
-      'J’ai regroupé les lignes extraites dans un DataFrame pandas pour travailler colonne par colonne avant le chargement dans Snowflake.'],
-    ['SQL', 'database', 'Agréger dans Snowflake',
-      'J’ai chargé la table dans Snowflake et écrit des requêtes SQL pour regrouper les lignes et calculer les agrégats du tableau de bord.'],
-    ['Power BI', 'chart', 'Créer le tableau de bord',
-      'J’ai construit les graphiques de Power BI à partir des résultats des requêtes SQL. Le tableau de bord présente les valeurs agrégées dans Snowflake.']
+    ['Wikipédia', 'table', 'Comparer deux tableaux',
+      'La reconstruction utilise les actifs des 100 premières banques en avril 2026 et un second tableau qui donne leur répartition par pays. Le script d’origine repérait les tableaux HTML de la page.'],
+    ['Python', 'code', 'Retrouver le pays de chaque banque',
+      'Beautiful Soup identifie les tableaux par leurs en-têtes. Le pays est indiqué dans le texte alternatif du drapeau. Les rangs ex æquo du second tableau occupent parfois une seule cellule sur plusieurs lignes.'],
+    ['pandas', 'transform', 'Contrôler les 100 lignes',
+      'Les montants sont convertis en millions de dollars entiers. Le chargement est bloqué en cas de doublon ou de valeur invalide. Les effectifs calculés concordent pour les 24 pays.'],
+    ['SQL', 'database', 'Calculer les parts par pays',
+      'Une requête SQL regroupe les actifs par pays et calcule leur part dans le total. La reconstruction a été exécutée sur SQLite. Un script de chargement Snowflake est fourni pour reproduire cette étape.'],
+    ['Power BI', 'chart', 'Préparer le rapport',
+      'Le projet initial utilisait Snowflake et Power BI. Pour la reconstruction, le dépôt fournit le CSV, les mesures DAX et un guide de création du rapport. Le graphique affiché ici reprend le résultat SQL.']
+  ];
+
+  const mobileStages = [
+    ['Ticket', 'browser', 'Signaler un incident', 'Dans Flutter, le formulaire associe un titre et une description au ticket. L’utilisateur peut préciser la catégorie et le matériel concerné.'],
+    ['API', 'server', 'Traiter la demande', 'L’API Spring Boot traite la création, la consultation et les commentaires. Elle limite les tickets accessibles selon le rôle et le compte connecté.'],
+    ['SQL', 'database', 'Retrouver le technicien', 'La requête relie glpi_tickets à glpi_tickets_users puis à glpi_users pour retrouver la personne affectée. Le statut et le technicien sont renvoyés à l’application.'],
+    ['Hors ligne', 'transform', 'Reprendre après une coupure', 'Une file locale conserve les opérations en attente. Au retour du réseau, le mécanisme de synchronisation gère les tentatives et les dépendances entre opérations.'],
+    ['Suivi', 'table', 'Récupérer les changements', 'Le service de synchronisation utilise la date de modification et l’identifiant du ticket pour parcourir les changements par lots, même si plusieurs tickets partagent le même horodatage.']
   ];
 
   // SnowGames demo catalog, April 2026. PC components only, units then SKUs.
@@ -43,13 +51,13 @@
   const projects = {
     etl: () => ({
       repo: 'wikipedia-extraction-python',
-      proof: 'Prototype Python de collecte',
+      proof: 'Actifs par pays · Reconstitution SQL',
       category: 'Ingénierie des données',
       date: 'Sept. 2026',
       title: 'De Wikipédia à Power BI',
-      question: 'Comment passer d’un tableau Wikipédia à un tableau de bord sans recopier les données à la main ?',
-      approach: 'J’ai automatisé l’extraction avec Python et Beautiful Soup, préparé les données avec pandas et écrit les requêtes SQL dans Snowflake.',
-      result: 'Le tableau de bord Power BI présente les agrégats SQL calculés dans Snowflake.',
+      question: 'Quels pays concentrent les actifs des 100 banques du classement d’avril 2026 ?',
+      approach: 'Le projet initial reliait Wikipédia à Power BI via Python et Snowflake. La version publiée reconstruit le traitement sur les grandes banques à partir du prototype conservé.',
+      result: 'Les 21 banques chinoises du classement représentent 34,16 % des actifs cumulés, contre 14,54 % pour les 12 banques américaines. Ces proportions concernent les 100 banques étudiées.',
       stages: stageList()
     }),
     nhanes: () => ({
@@ -83,10 +91,22 @@
         }
       ]
     }),
+    glpi: () => ({
+      repo: 'GLPI_Notifications/tree/push-fixes',
+      proof: 'Parcours d’un ticket · Schéma illustratif',
+      category: 'Stage en développement mobile',
+      date: 'Avr. – juin 2026',
+      title: 'GLPI · Suivi des tickets',
+      question: 'Comment suivre une demande d’assistance sur mobile, même après une coupure réseau ?',
+      approach: 'À la Préfecture d’Agadir Ida-Outanane, j’ai relié une application Flutter à une API Spring Boot. La version de travail comprend une file SQLite et une synchronisation des modifications par lots.',
+      tools: ['Flutter', 'Dart', 'Java', 'Spring Boot', 'SQL', 'SQLite'],
+      result: 'La fiche du ticket réunit son état, le technicien affecté et les échanges. Les utilisateurs peuvent créer une demande et consulter son évolution sur mobile.',
+      stages: mobileStages
+    }),
     snow: () => ({
       repo: 'snowgames-donnees',
       proof: 'Commandes de mars 2026 · Extrait anonymisé',
-      category: 'Projet de fin d’études',
+      category: 'Projet de fin d’études · Full stack',
       date: 'Fév. – avr. 2026',
       title: 'SnowGames',
       question: 'Comment synchroniser le catalogue, contrôler les stocks et suivre les commandes d’une boutique en ligne ?',
@@ -116,7 +136,7 @@
   };
 
   function pipeline(stages) {
-    return `<div class="d-steps" role="group" aria-label="Étapes du pipeline">
+    return `<div class="d-steps" role="group" aria-label="Étapes du projet">
       ${stages.map(([tool, shape, name], i) => `<button type="button" data-step="${i}" aria-label="${tool} · ${name}" aria-controls="detail-panel"><span>${icon(shape)}</span>${tool}</button>`).join('')}
     </div>
     <div id="detail-panel" aria-live="polite" aria-atomic="true"></div>
@@ -224,15 +244,17 @@
         <img src="${picture.src}" alt="${picture.alt}" width="640" height="320">
         <span>${project.proof}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
       </button>
-      ${key === 'etl' ? '<p class="d-note">Code disponible pour le prototype d’extraction uniquement.</p>' : ''}
+      ${key === 'etl' ? '<p class="d-note">Reconstruction exécutée sur SQLite · <a href="https://en.wikipedia.org/w/index.php?title=List_of_largest_banks&amp;oldid=1391705966" rel="noopener noreferrer" target="_blank">Source Wikipédia ↗</a></p>' : ''}
       ${key === 'nhanes' ? '<a class="d-source-link" href="https://github.com/MizouAk/nhanes-analyse-r/blob/main/figures/Q8_2_01_Matrice_correlations_Pearson.png" target="_blank" rel="noopener noreferrer">Matrice de Pearson d’origine' + icon('arrow') + '</a>' : ''}
+      ${key === 'glpi' ? '<p class="d-note">Le dépôt public présente la première version. La synchronisation avancée est décrite à partir du code local du stage.</p>' : ''}
       <h3 class="d-label">Ma démarche</h3>
       <p>${project.approach}</p>
       ${tools ? `<ul class="d-tools" aria-label="Outils">${tools}</ul>` : ''}
       ${key === 'snow' ? architecture() + `
-        <a class="d-source-link" href="https://github.com/MizouAk/pfe-e-commerce-chatbot/tree/backend-akram" target="_blank" rel="noopener noreferrer">
-          Branche Laravel du projet initial${icon('arrow')}
+        <a class="d-source-link" href="https://github.com/MizouAk/snowgames-donnees/blob/main/app/Services/CompatibilityService.php" target="_blank" rel="noopener noreferrer">
+          Règles de compatibilité PC${icon('arrow')}
         </a>` : ''}
+      ${key === 'snow' ? '<h3 class="d-label">Du configurateur à la livraison</h3><p>Le configurateur vérifie la compatibilité du processeur, de la mémoire et de l’alimentation avant l’ajout au panier. React et Three.js affichent la configuration en 3D. La boutique propose le paiement à la livraison et une simulation de paiement en ligne, puis le suivi des statuts et un reçu PDF.</p>' : ''}
       ${project.result ? `<h3 class="d-label">Résultat</h3><p>${project.result}</p>` : ''}
     </div>`;
   }
